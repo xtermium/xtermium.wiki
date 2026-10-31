@@ -1,0 +1,99 @@
+xtermium runs on Windows 10 and 11 and on 64-bit Linux. A macOS build is coming; there is none yet.
+
+## Windows
+
+In PowerShell:
+
+```powershell
+irm https://xtermium.com/install.ps1 | iex
+```
+
+It downloads the latest release from GitHub, checks it against the sha256 GitHub publishes, and runs the installer silently for your user. To install for every user with the `.msi` instead (it asks for administrator rights), set this first:
+
+```powershell
+$env:XTERMIUM_PACKAGE = 'msi'
+```
+
+Read [install.ps1](https://xtermium.com/install.ps1) before you run it, if you like: it is short.
+
+**With Scoop:**
+
+```powershell
+scoop bucket add xtermium https://github.com/xtermium/scoop
+scoop install xtermium/xtermium
+```
+
+Scoop keeps your data in its `persist` folder, so updates and reinstalls keep it. `scoop uninstall --purge xtermium` deletes it.
+
+**By hand:** the [latest release](https://github.com/xtermium/xtermium/releases/latest) has three Windows files.
+
+| File | What it is |
+|---|---|
+| `xtermium_<version>_x64-setup.exe` | The installer, for your user |
+| `xtermium_<version>_x64_en-US.msi` | The installer for managed deployment, for every user |
+| `xtermium_<version>_x64-portable.zip` | No installer: unzip it anywhere and run `xtermium.exe`. Keep `xtermium-rdp.exe`, the RDP helper, next to it |
+
+## Linux
+
+```sh
+curl -fsSL https://xtermium.com/install.sh | sh
+```
+
+It picks the package your system installs: the `.deb` where `apt` is, the `.rpm` where `dnf`, `yum` or `zypper` is, and otherwise the AppImage, as `~/.local/bin/xtermium`. Every download is checked against its sha256 before anything is installed. To pick one yourself:
+
+```sh
+curl -fsSL https://xtermium.com/install.sh | XTERMIUM_PACKAGE=appimage sh
+```
+
+`XTERMIUM_PACKAGE` takes `deb`, `rpm` or `appimage`. The builds are for x64 and need glibc 2.35 or newer: they are built on Ubuntu 22.04. The files are on the [latest release](https://github.com/xtermium/xtermium/releases/latest) too.
+
+## Checking a download
+
+Every file on a release has its sha256 on the release page and on [xtermium.com](https://xtermium.com/#downloads). The install scripts check it for you and refuse a file that doesn't match. By hand:
+
+```powershell
+Get-FileHash .\xtermium_0.2.0_x64-setup.exe -Algorithm SHA256
+```
+
+```sh
+sha256sum xtermium_0.2.0_amd64.deb
+```
+
+## The first start
+
+- **Your data** lives in one folder: `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows). Set `XTERMIUM_HOME` to use another, for example next to the portable build on a USB stick. Everything in it is encrypted with a key kept in your OS keychain, so there is nothing to type day to day.
+- **Set a recovery passphrase** in Settings › Security. On a new computer, after a reinstall, or if the keychain entry is lost, xtermium asks for it and opens everything. Without it, a lost keychain entry means your data can't be read.
+- **Bring your sessions** from another tool in Settings › Import and export › Import sessions…: MobaXterm (`.mxtsessions` or `.ini`), an OpenSSH config, or a `.xtermium` export. From MobaXterm, folders, each session's font, colours and TERM, jump hosts and tunnels come along; stored passwords don't.
+
+Then see [[Usage]].
+
+## Updates
+
+xtermium never updates itself. Settings › About checks GitHub for a newer release (quietly at start, unless you turn off "Tell me when a new version is out") and opens the download for your system. Install it the way you installed the first one, or run `scoop update xtermium`. Your data stays where it is.
+
+Each release on [GitHub](https://github.com/xtermium/xtermium/releases) lists what changed since the one before. Versions follow semantic versioning.
+
+## Removing it
+
+Uninstall it like any other app (Windows' Installed apps, `apt remove xtermium`, `dnf remove xtermium`, or delete the AppImage). Your data folder stays; delete `~/.xtermium` too to remove everything.
+
+## Building from source
+
+You need Rust 1.89 or newer and Node.js 20 or newer with npm. On Linux, install the WebKitGTK development packages Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
+
+```sh
+git clone https://github.com/xtermium/xtermium
+cd xtermium
+npm install
+npm run tauri build
+```
+
+That builds `xtermium-rdp` (the RDP helper, in `rdp/`), the interface, and the app with the interface inside, then makes the installers in `target/release/bundle`. Add `-- --no-bundle` to skip the installers. The first build takes a few minutes.
+
+On Windows, if `cargo fetch` fails with `path too long`, run this once: a dependency has paths longer than 260 characters.
+
+```sh
+git config --global core.longpaths true
+```
+
+[CONTRIBUTING.md](https://github.com/xtermium/xtermium/blob/main/CONTRIBUTING.md) has the checks to run before a pull request.

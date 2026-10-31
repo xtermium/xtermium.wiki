@@ -1,0 +1,103 @@
+Everything here is in Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>), whose search finds any setting by what it says. Settings › Appearance › Reset appearance and terminal settings puts the look back as it came.
+
+## Look
+
+Settings › Appearance:
+
+- **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
+- **Interface scale:** everything bigger or smaller.
+- **Window effect:** Acrylic or Mica on Windows, vibrancy on macOS, plain transparency elsewhere, with **Window opacity** and **Terminal opacity**.
+- **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
+- **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
+- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on.
+
+## Terminal colours
+
+Settings › Appearance › Terminal colours. Ten schemes come built in: xtermium Dark, xtermium Light, Dracula, Solarized Dark, Solarized Light, Gruvbox Dark, Nord, One Dark, Tokyo Night and Catppuccin Mocha, plus **Auto**, which follows the theme.
+
+More: **Browse terminal.sexy** searches its catalogue, or **Import** takes a link to a scheme's JSON, or the JSON pasted in: a terminal.sexy export or a Windows Terminal scheme. Imported schemes can be removed again.
+
+## Font and cursor
+
+Settings › Terminal › Font and cursor:
+
+- **Family:** the built-in monospace, or any font installed on your system (a Nerd Font, for example).
+- **Size**, **Line height** and **Pane padding**.
+- **Cursor:** Block, Bar or Underline, and whether it blinks.
+
+To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or <kbd>Ctrl</kbd>+<kbd>-</kbd> in it, and <kbd>Ctrl</kbd>+<kbd>0</kbd> to go back.
+
+**Per session:** the session editor sets a font, font size and TERM for one session, and under "Icon, colour and notes" its icon and the colour of its name. "Apply to: all sessions" in Settings › Terminal ignores per-session fonts and colours.
+
+## Backgrounds
+
+A picture or an animated shader can sit behind terminals, the sidebar and the tab bar, faded into their colour at the **Strength** you set.
+
+- Terminals: Settings › Terminal › Background.
+- The sidebar and the tab bar: Settings › Appearance › Backgrounds.
+
+Choose **File…**, or paste a link and **Use link**. Pictures can be PNG, JPEG, GIF, WebP or SVG, and fill, stretch, fit, tile or sit centred (**Fit**). Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`.
+
+## Highlight rules
+
+Settings › Terminal › Highlight rules colours words and addresses in terminal output, which helps when tailing logs. Rules for errors, warnings, successes and IPv4 and IPv6 addresses come built in.
+
+- A rule is a regular expression and a colour. Start it with `(?i)` to ignore case, as in `(?i)timeout`.
+- Only text the program printed in the normal colour is coloured; when several rules match, the first one wins.
+- **Back to the default rules** restores the built-in ones.
+
+## Shortcuts
+
+Settings › Shortcuts lists every action. Click one, then press the new keys; <kbd>Backspace</kbd> removes it, <kbd>Esc</kbd> keeps it as it was. **Reset all shortcuts** goes back to these:
+
+| Action | Keys |
+|---|---|
+| Command palette | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
+| Find a session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> |
+| Find in terminal | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> |
+| New session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> |
+| Open a local shell | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> |
+| Close tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> |
+| Reconnect tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> |
+| Duplicate tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
+| Next tab / Previous tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> |
+| Go to tab 1 … 9 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>9</kbd> |
+| Focus the next pane | <kbd>F6</kbd> |
+| Focus the pane that way | <kbd>Alt</kbd>+arrows |
+| Swap the pane with the one that way | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows |
+| Move the pane's edge | <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows |
+| Show or hide the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
+| Collapse or expand the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> |
+| Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
+| Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> |
+| Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> |
+| Snippets | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
+| Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> |
+| Larger / smaller / default terminal font | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> |
+| Full screen | <kbd>F11</kbd> |
+| Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> |
+
+Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, and Switch between light and dark. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, stops reaching the terminal once an action takes it.
+
+## Language
+
+Settings › General › Language: English, Arabic (right to left), Chinese (Simplified), Finnish, French, German, Greek, Hindi, Japanese, Norwegian Bokmål, Polish, Spanish and Swedish. Messages from servers and connections stay in English.
+
+## Behaviour
+
+Settings › General:
+
+- Ask before closing a tab that is still connected.
+- Keep running in the tray when the window is closed, so tabs and background tasks go on.
+- Reopen the tabs that were open when xtermium closed (they start new connections).
+- Show the status bar under each pane.
+- Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped.
+- Open a session with one click; remember which folders are open in the sidebar.
+
+Settings › Terminal: the scrollback's length, copy on select, right-click pastes, trimming whitespace from what you paste, a scroll bar, scrolling to the bottom on output, and how far the keyboard moves a pane's edge.
+
+## custom.css
+
+A `custom.css` in your data folder (`~/.xtermium`) restyles the whole interface. Its tokens and classes are in the app's [ui/app.css](https://github.com/xtermium/xtermium/blob/main/ui/app.css) and [DESIGN.md](https://github.com/xtermium/xtermium/blob/main/DESIGN.md).
+
+It's applied when xtermium starts. When it changed since you last kept it, xtermium tries it for 30 seconds and takes it off again unless you keep it, so a stylesheet that hides the window can't lock you out.
