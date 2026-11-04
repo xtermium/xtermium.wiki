@@ -1,4 +1,4 @@
-xtermium runs on Windows 10 and 11 and on 64-bit Linux. A macOS build is coming; there is none yet.
+xtermium runs on Windows 10 and 11, on 64-bit Linux and on macOS (Apple silicon and Intel).
 
 ## Windows
 
@@ -46,6 +46,16 @@ curl -fsSL https://xtermium.com/install.sh | XTERMIUM_PACKAGE=appimage sh
 ```
 
 `XTERMIUM_PACKAGE` takes `deb`, `rpm` or `appimage`. The builds are for x64 and need glibc 2.35 or newer: they are built on Ubuntu 22.04. The files are on the [latest release](https://github.com/xtermium/xtermium/releases/latest) too.
+
+## macOS
+
+```sh
+curl -fsSL https://xtermium.com/install.sh | sh
+```
+
+It installs the universal app (Apple silicon and Intel) into Applications. Or download the `.dmg` from the [latest release](https://github.com/xtermium/xtermium/releases/latest) and drag xtermium into Applications.
+
+The macOS app isn't signed or notarized yet: that takes an Apple Developer membership, a yearly fee that waits until community support covers it; sponsoring through [GitHub Sponsors](https://github.com/sponsors/xtonousou) helps pay for it. Until then macOS blocks the first open of a downloaded `.dmg`. Open System Settings › Privacy & Security, scroll to Security, where it says "xtermium" was blocked to protect your Mac, click **Open Anyway** and confirm. The script downloads with curl, which doesn't mark the file as downloaded, so the app it installs shouldn't be blocked. The macOS build is new and hasn't been tried on a Mac yet: if something doesn't work, [open an issue](https://github.com/xtermium/xtermium/issues).
 
 ## Checking a download
 

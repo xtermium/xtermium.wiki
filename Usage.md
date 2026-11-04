@@ -88,7 +88,7 @@ A tunnel whose connection drops connects again by itself while its local port st
 
 ## Sync
 
-Sync is a paid plan that comes after the release ([pricing](https://xtermium.com/#pricing)). It keeps your sessions, folders, logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
+Sync is a paid plan; checkout isn’t open yet ([pricing](https://xtermium.com/#pricing)). It keeps your sessions, folders, logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
 
 - **End to end:** it uploads the same encrypted files your data folder holds. The server can't read sessions, hosts, users or tags.
 - **Signing in** happens in your browser, with Google, GitHub or Discord, by approving a code xtermium shows; xtermium never sees those credentials. Settings › Account and sync signs in and out.
