@@ -50,34 +50,37 @@ Settings › Terminal › Highlight rules colours words and addresses in termina
 
 Settings › Shortcuts lists every action. Click one, then press the new keys; <kbd>Backspace</kbd> removes it, <kbd>Esc</kbd> keeps it as it was. **Reset all shortcuts** goes back to these:
 
-| Action | Keys |
-|---|---|
-| Command palette | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
-| Find a session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> |
-| Find in terminal | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> |
-| New session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> |
-| Open a local shell | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> |
-| Close tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> |
-| Reconnect tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> |
-| Duplicate tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> |
-| Next tab / Previous tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> |
-| Go to tab 1 … 9 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>9</kbd> |
-| Focus the next pane | <kbd>F6</kbd> |
-| Focus the pane that way | <kbd>Alt</kbd>+arrows |
-| Swap the pane with the one that way | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows |
-| Move the pane's edge | <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows |
-| Show or hide the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
-| Collapse or expand the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> |
-| Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> |
-| Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> |
-| Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> |
-| Snippets | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
-| Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> |
-| Larger / smaller / default terminal font | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> |
-| Full screen | <kbd>F11</kbd> |
-| Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> |
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Command palette | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | <kbd>⇧⌘P</kbd> |
+| Find a session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> | <kbd>⇧⌘O</kbd> |
+| Find in terminal | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | <kbd>⌘F</kbd> |
+| New session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | <kbd>⌘N</kbd> |
+| Open a local shell | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | <kbd>⌘T</kbd> |
+| Close tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> | <kbd>⌘W</kbd> |
+| Reconnect tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | <kbd>⇧⌘R</kbd> |
+| Duplicate tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>⇧⌘D</kbd> |
+| Next tab / Previous tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | <kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd> |
+| Go to tab 1 … 9 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>9</kbd> | <kbd>⌘1</kbd> … <kbd>⌘9</kbd> |
+| Focus the next pane | <kbd>F6</kbd> | <kbd>F6</kbd> |
+| Focus the pane that way | <kbd>Alt</kbd>+arrows | <kbd>⌥⌘</kbd>+arrows |
+| Swap the pane with the one that way | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⇧⌘</kbd>+arrows |
+| Move the pane's edge | <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⌃⌘</kbd>+arrows |
+| Show or hide the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | <kbd>⇧⌘B</kbd> |
+| Collapse or expand the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | <kbd>⇧⌘L</kbd> |
+| Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>⇧⌘E</kbd> |
+| Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> | <kbd>⇧⌘A</kbd> |
+| Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Linux: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) | <kbd>⇧⌘U</kbd> |
+| Snippets | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⇧⌘S</kbd> |
+| Terminal Co-op | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | <kbd>⇧⌘G</kbd> |
+| Sync the account now | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> | <kbd>⇧⌘J</kbd> |
+| Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> | <kbd>⌘,</kbd> |
+| Larger / smaller / default terminal font | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | <kbd>⌘=</kbd> / <kbd>⌘-</kbd> / <kbd>⌘0</kbd> |
+| Zoom the tab's text | <kbd>Ctrl</kbd>+wheel | <kbd>⌘</kbd>+wheel |
+| Full screen | <kbd>F11</kbd> | <kbd>⌃⌘F</kbd> |
+| Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>⇧⌘K</kbd> |
 
-Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, and Switch between light and dark. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, stops reaching the terminal once an action takes it.
+Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, and Switch between light and dark. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's; Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
 
 ## Language
 
