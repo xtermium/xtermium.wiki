@@ -102,6 +102,16 @@ $ xtermium close 2
 }
 ```
 
+`run` can also wait itself: `--until <regex>` returns once the command's output matches it, and `--wait <ms>` alone returns once the output has gone quiet. Both return the command's own lines, from its line on (`--lines` keeps the last ones):
+
+```
+$ xtermium run 2 "echo marker-42" --until marker-42
+{
+  "output": "C:\\Users\\sotiris>echo marker-42\nmarker-42\n\nC:\\Users\\sotiris>",
+  "settled": true
+}
+```
+
 `xtermium read 2 --lines 20` returns the last lines on screen as `text`, with the terminal's size and the cursor. Other commands you'll use:
 
 ```
