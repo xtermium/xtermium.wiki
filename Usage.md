@@ -86,6 +86,7 @@ Right-click an SSH, local shell or AI agent tab › Open the folder in VS Code. 
 **RDP** and **VNC** open in a tab and split into panes like terminals.
 
 - **RDP** (IronRDP) signs in with NLA (NTLM), and you confirm the server's key the first time. It reconnects by itself after a network drop (a laptop waking up, a router restarting). Typing, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> chords and the mouse go to the desktop; keys held when the tab loses the keyboard are let go there, so none stays stuck. Caps, Num and Scroll Lock follow this computer's, and pasted and typed text arrives intact, accents and AltGr characters included.
+- **xrdp (Linux):** a session with a password logs straight in, without xrdp's own login screen (with no password saved, that screen comes up). Resizing the tab resizes the Linux desktop and keeps the session.
 - <kbd>Shift</kbd>+<kbd>Insert</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> types your local clipboard into an RDP desktop; the clipboard itself isn't shared.
 - The file panel opens an RDP host's shared folders (SMB) once the desktop is connected, with the desktop's login, or asks which account (Settings › Defaults, or per session). A session can turn its shared folders off: its settings › Advanced.
 - **VNC** (vnc-rs) speaks ZRLE, TRLE, CopyRect and Raw, and takes a VNC password, remembered if you like (Settings › Saved logins). The desktop follows the pane's size where the server allows it.
