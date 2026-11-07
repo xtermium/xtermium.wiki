@@ -1,4 +1,4 @@
-Building xtermium from source, how the code fits together, and the checks a change runs. To contribute, read [CONTRIBUTING.md](https://github.com/xtermium/xtermium/blob/main/CONTRIBUTING.md): changes reach `main` only as pull requests from `feat/` or `fix/` branches.
+Building xtermium from source, how the code fits together, and the checks a change runs. To contribute, read [CONTRIBUTING.md](https://github.com/xtermium/xtermium/blob/main/CONTRIBUTING.md): changes reach `main` only as pull requests from `feat/` or `fix/` branches. Everyone taking part follows the [Code of Conduct](https://github.com/xtermium/xtermium/blob/main/CODE_OF_CONDUCT.md).
 
 ## Requirements
 
