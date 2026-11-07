@@ -8,6 +8,7 @@ Settings › Appearance:
 - **Interface scale:** everything bigger or smaller.
 - **Window effect:** Acrylic or Mica on Windows, vibrancy on macOS, plain transparency elsewhere, with **Window opacity** and **Terminal opacity**.
 - **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
+- **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
 - **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on.
 

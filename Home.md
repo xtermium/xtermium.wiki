@@ -3,7 +3,7 @@ xtermium is a terminal with a session manager, for Windows, Linux and macOS. SSH
 | Guide | What it covers |
 |---|---|
 | [[Installation]] | Installing on Windows, Linux or macOS, the first start, updates, building from source |
-| [[Usage]] | Sessions, tabs and panes, the terminal, remote desktops, websites, files, tunnels, security and backups |
+| [[Usage]] | The title bar, getting started, sessions, tabs and panes, the terminal, remote desktops, websites, files, tunnels, security and backups, sync, Terminal Co-op |
 | [[AI agents]] | AI agent sessions, the MCP server for assistants, and the `xtermium` command line |
 | [[Customization]] | Theme, colours, fonts, backgrounds, shortcuts, language and `custom.css` |
 

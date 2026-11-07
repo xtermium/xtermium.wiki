@@ -1,4 +1,10 @@
-The window has three parts: the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) reaches everything; point at any button to see what it does and its shortcut.
+The window has four parts: the **title bar**, the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) reaches everything; point at any button to see what it does and its shortcut.
+
+- **The title bar:** at its start, the button that collapses and expands the sidebar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), a local shell, tunnels, saved layouts and New session. In its middle, a search button that finds a session, and a field naming the tab you're typing into: click it for the command palette. The arrow at the field's end switches workspace. At its end, the layouts.
+
+## Getting started
+
+A new install shows a **Getting started** list on the start screen: eight first steps, most important first (a local shell, your first server, the command palette, panes, a tunnel, broadcast, the lock, sync). Click one to do it; it ticks itself once done, and the next one stands out. **Hide** puts the list away (with Undo); Settings › General › Getting started shows it again, and **Start over** clears its ticks. It shows only while no tab is open.
 
 ## Sessions
 
@@ -6,14 +12,14 @@ A session is a saved connection: one of SSH, Shell, Serial, RDP, VNC, BMC consol
 
 - **Open** one with a double-click (Settings › General can make it one click). Right-click it to edit, duplicate or delete it.
 - **Connect without saving:** type an address into the command palette, such as `me@host:2222`, `rdp://host` or `telnet switch1`.
-- **Find** one with the sidebar's search, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> from anywhere. <kbd>Enter</kbd> puts you on the session in the tree.
-- **Folders:** right-click one to rename it, tag it, add a session to it, export it or delete it. Search finds every session under a matching tag, so a `prod` tag on a folder marks everything in it.
+- **Find** one with the title bar's search button, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> from anywhere: the command palette opens on its Sessions filter and matches names, addresses, folders and folder tags. <kbd>Enter</kbd> opens the session.
+- **Folders:** right-click one to rename it, tag it, add a session to it, export it or delete it. The palette finds every session under a matching tag, parent folders included, so a `prod` tag on a folder marks everything in it.
 - **Several at once:** <kbd>Ctrl</kbd>+click and <kbd>Shift</kbd>+click pick several sessions, to drag into a folder, delete, or move to another workspace together.
 - **A local shell:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Settings › Defaults › Local shell picks the program.
 
 **Shared logins** keep a user, password and key once, for any number of SSH, RDP, VNC and WinRM sessions, jump hosts and tunnels (command palette › Shared logins, or Manage… next to a session's Login). Change the password once and every session uses the new one. A login can also carry an **SSH gateway**: SSH sessions without a jump host of their own hop through it, RDP and VNC reach their host through it, and website sessions send their requests through it, internal host names included.
 
-**Workspaces** keep sessions and folders apart, say Work and Home. Switch from the dropdown next to the sidebar's search; Settings › Workspaces adds, renames and deletes them. Logins, tunnels, snippets, layouts and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
+**Workspaces** keep sessions and folders apart, say Work and Home. Switch with the arrow at the end of the title bar's field; Settings › Workspaces adds, renames and deletes them. Logins, tunnels, snippets, layouts and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
 
 **Snippets** are saved commands (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). One runs in the focused terminal, or in every ticked tab while broadcast is on. Write `{{name}}` in one and xtermium asks for the value when it runs.
 
@@ -22,9 +28,9 @@ A session is a saved connection: one of SSH, Shell, Serial, RDP, VNC, BMC consol
 ## Tabs and panes
 
 - Click a tab to show it in the focused pane; middle-click it, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it. <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> move between tabs.
-- **Split:** with two or more tabs open, the layout picker in the tab strip shows them side by side, stacked, in a 2 × 2 grid, or as tiles (tick any tabs, and each gets a pane). Terminals, desktops and websites all split the same way.
+- **Split:** the five layout buttons at the title bar's end show tabs one at a time, side by side, stacked, in a 2 × 2 grid, or as tiles (tick any tabs, and each gets a pane). Terminals, desktops and websites all split the same way.
 - **Move around:** <kbd>Alt</kbd>+arrows focus the next pane that way, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows swap the pane with it, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows move its edge.
-- **Saved layouts:** the Layouts button next to the layout picker saves what's on screen under a name ("Prod web tier"): the sessions, their panes, the tabs' names and the panes' sizes. Open it later in one click, or from the command palette.
+- **Saved layouts:** the Saved layouts button in the title bar saves what's on screen under a name ("Prod web tier"): the sessions, their panes, the tabs' names and the panes' sizes. Open it later in one click, or from the command palette.
 - **A window of its own:** right-click a terminal or RDP tab › Move to a new window. The session goes on there. Right-click in it (<kbd>Ctrl</kbd>+right-click on a remote desktop) or close the window to put it back.
 - **Broadcast:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>. What you type in one terminal goes to every ticked terminal tab too, each outlined so you see where your keys land.
 
@@ -96,3 +102,18 @@ Sync is a paid plan; checkout isn’t open yet ([pricing](https://xtermium.com/#
 - **When:** at start and on "Sync now", never on its own otherwise. If only one side changed, its copy replaces the other, so deletions carry over. If both changed, nothing is merged: xtermium shows both sides and you keep one.
 
 The format and the API are in the app's [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md).
+
+## Terminal Co-op
+
+Terminal Co-op is part of Pro. It shares tabs with up to two other signed-in people, who type and click in them. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> (or Settings › Account and sync) starts a ring.
+
+- **Joining:** give the ring's passcode to the others and say yes as each asks to join. A passcode works for ten minutes; make a new one in the ring's dialog.
+- **Sharing a tab:** right-click one of your tabs › Share with the ring. Terminals, remote desktops (RDP or VNC) and, on Windows, websites can be shared; AI agent tabs can't. A shared tab opens as a tab of its own for the others, at your size. Everyone's pointer shows over it with their picture.
+- **Your own selection in a shared terminal:** everyone selects on their own. Your highlight is yours, in your ring colour (the colour of your pointer): nobody else sees it, and it never changes theirs. Drag to select, double-click for a word, triple-click for a line, hold Alt for a rectangle. When the program in the tab uses the mouse (htop, vim), a plain drag goes to the program; hold Shift to select instead.
+- **Copy and paste in a shared terminal:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd>) copies your selection to your own clipboard, and so does finishing a selection if you have copy on select on. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, <kbd>Shift</kbd>+<kbd>Insert</kbd> (<kbd>⌘V</kbd>) or a right-click (if you paste with it) pastes from your own clipboard. A paste arrives as a paste, so a shell doesn't run it line by line.
+- **Limits:** one paste is at most 128 KB; a longer one is refused with a message. A copy is cut at 512 KB, and xtermium says so.
+- **Shared remote desktops (RDP, VNC):** others can type, click and scroll, but can't copy, paste or drop files onto the desktop. The owner's xtermium refuses those too, whatever the other side sends. The file panel isn't available for a tab someone shared with you.
+- **Never your clipboard:** what someone else copies or pastes uses their own clipboard, never yours, and never goes through broadcast. While you have xtermium locked, nobody can type into, copy from or paste into your shared tabs.
+- **Versions:** copy and paste need a current xtermium on both ends. With an older one on the other side, xtermium says so instead.
+- **Ending:** you can take anyone out or end the ring at any time. A ring ends by itself if the owner's Pro does.
+- **Private:** what you share goes straight between the computers, end-to-end encrypted. The sync server only introduces them and never sees a keystroke or a screen.
