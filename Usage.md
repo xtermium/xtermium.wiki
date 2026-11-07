@@ -1,10 +1,13 @@
-The window has four parts: the **title bar**, the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) reaches everything; point at any button to see what it does and its shortcut.
+The window has four parts: the **title bar**, the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, <kbd>⇧⌘P</kbd> on macOS) reaches everything and finds sessions, tabs, tunnels, snippets and layouts by name; point at any button to see what it does and its shortcut, and menus show their items' shortcuts too. Keys here are Windows' and Linux's; [[Customization]] lists each one's macOS key.
 
-- **The title bar:** at its start, the button that collapses and expands the sidebar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), a local shell, tunnels, saved layouts and New session. In its middle, a search button that finds a session, and a field naming the tab you're typing into: click it for the command palette. The arrow at the field's end switches workspace. At its end, the layouts.
+- **The title bar:** xtermium draws its own, so Windows, Linux and macOS look alike (macOS keeps its three buttons). At its start, the button that collapses and expands the sidebar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), a local shell, tunnels, saved layouts and New session. In its middle, a search button that finds a session, and a field naming the tab you're typing into: click it for the command palette. The arrow at the field's end switches workspace. At its end, the layouts.
+- **The sidebar's foot:** Settings, the lock (once a way to unlock is set), Terminal Co-op (with Pro) and your account.
 
 ## Getting started
 
 A new install shows a **Getting started** list on the start screen: eight first steps, most important first (a local shell, your first server, the command palette, panes, a tunnel, broadcast, the lock, sync). Click one to do it; it ticks itself once done, and the next one stands out. **Hide** puts the list away (with Undo); Settings › General › Getting started shows it again, and **Start over** clears its ticks. It shows only while no tab is open.
+
+With no tab open, you can also just start typing on the start screen: a local shell opens and gets everything you typed, the first key included. Settings › General can turn this off.
 
 ## Sessions
 
@@ -16,62 +19,99 @@ A session is a saved connection: one of SSH, Shell, Serial, RDP, VNC, BMC consol
 - **Folders:** right-click one to rename it, tag it, add a session to it, export it or delete it. The palette finds every session under a matching tag, parent folders included, so a `prod` tag on a folder marks everything in it.
 - **Several at once:** <kbd>Ctrl</kbd>+click and <kbd>Shift</kbd>+click pick several sessions, to drag into a folder, delete, or move to another workspace together.
 - **A local shell:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Settings › Defaults › Local shell picks the program.
+- **Defaults:** Settings › Defaults also holds the SSH user, key and password used when a session leaves them empty.
 
-**Shared logins** keep a user, password and key once, for any number of SSH, RDP, VNC and WinRM sessions, jump hosts and tunnels (command palette › Shared logins, or Manage… next to a session's Login). Change the password once and every session uses the new one. A login can also carry an **SSH gateway**: SSH sessions without a jump host of their own hop through it, RDP and VNC reach their host through it, and website sessions send their requests through it, internal host names included.
+**Shared logins** keep a user, password and key once, for any number of SSH, RDP, VNC and WinRM sessions, jump hosts and tunnels (command palette › Shared logins, or Manage… next to a session's Login). Change the password once and every session uses the new one. They're stored encrypted with the sessions and synced with them, and no export carries them except the passphrase-protected `.xtermium` file.
 
-**Workspaces** keep sessions and folders apart, say Work and Home. Switch with the arrow at the end of the title bar's field; Settings › Workspaces adds, renames and deletes them. Logins, tunnels, snippets, layouts and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
+A login can also carry an **SSH gateway** (host, port, user, and a password or key). SSH sessions without a jump host of their own hop through it, RDP and VNC reach their host through a port forwarded over it, tunnels can go through it, and website sessions (which can pick a login for this) send every request through it as a SOCKS proxy, internal host names included.
 
-**Snippets** are saved commands (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). One runs in the focused terminal, or in every ticked tab while broadcast is on. Write `{{name}}` in one and xtermium asks for the value when it runs.
+**Workspaces** keep sessions and folders apart, say Work and Home. Switch with the arrow at the end of the title bar's field; Settings › Workspaces adds, renames and deletes them. Shared and saved logins, tunnels, snippets, layouts, trusted keys and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
 
-**Import and export:** Settings › Import and export imports from MobaXterm, an OpenSSH config or a `.xtermium` file. Right-click a folder › Export writes a passphrase-protected `.xtermium` file, the only export that carries logins.
+- **Clone** copies a workspace's sessions and folders, as "Work (clone)".
+- **Sync** brings one workspace's sessions and folders into another: what both have is updated, what's new is added, nothing is removed, and a restore point is kept first.
+- Every workspace syncs and goes into backups.
+
+**Snippets** are saved commands (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, or the command palette). One runs in the focused terminal, or in every ticked tab while broadcast is on. Write `{{name}}` in one and xtermium asks for the value when it runs. They're stored and synced with the sessions.
+
+**Import and export:** Settings › Import and export imports from MobaXterm, an OpenSSH config or a `.xtermium` file. From MobaXterm, folders, each session's font, colours and TERM, jump hosts and tunnels come along; stored passwords don't. Right-click a folder › Export writes a passphrase-protected `.xtermium` file that Import reads back, the only export that carries logins.
+
+## Connections
+
+- **SSH:** your SSH agent (OpenSSH, or Pageant on Windows), key files (xtermium asks for a key's passphrase), passwords and keyboard-interactive logins, and jump hosts. Agent forwarding is per session and off by default. "Remember" at a password prompt keeps the password on this computer; Settings › Saved logins lists, changes and forgets them. You confirm a server's host key the first time ([[Security]]). A dropped connection comes back by itself.
+- **Telnet:** for switches, routers and serial servers, with window-size and terminal-type negotiation. Type `telnet host` in the command palette to connect without saving.
+- **Local shell and serial ports:** in tabs like any other session, through ConPTY on Windows and a pty elsewhere.
+- **WinRM** (PowerShell remoting): the local PowerShell (7 if it's installed) enters a session on a Windows host, as your Windows login or as a user. The user's password comes from the session's shared login, else a remembered one (Settings › Saved logins), else xtermium asks and can remember it; a password the host refuses is forgotten. It reaches PowerShell in an environment variable that PowerShell removes at once, never on the command line.
 
 ## Tabs and panes
 
-- Click a tab to show it in the focused pane; middle-click it, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it. <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> move between tabs.
-- **Split:** the five layout buttons at the title bar's end show tabs one at a time, side by side, stacked, in a 2 × 2 grid, or as tiles (tick any tabs, and each gets a pane). Terminals, desktops and websites all split the same way.
-- **Move around:** <kbd>Alt</kbd>+arrows focus the next pane that way, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows swap the pane with it, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows move its edge.
-- **Saved layouts:** the Saved layouts button in the title bar saves what's on screen under a name ("Prod web tier"): the sessions, their panes, the tabs' names and the panes' sizes. Open it later in one click, or from the command palette.
-- **A window of its own:** right-click a terminal or RDP tab › Move to a new window. The session goes on there. Right-click in it (<kbd>Ctrl</kbd>+right-click on a remote desktop) or close the window to put it back.
-- **Broadcast:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>. What you type in one terminal goes to every ticked terminal tab too, each outlined so you see where your keys land.
+- Click a tab to show it in the focused pane; middle-click it, press its ×, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it. <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> move between tabs.
+- **Split:** the five layout buttons at the title bar's end show tabs one at a time, side by side, stacked, in a 2 × 2 grid, or as tiles (tick any tabs, and each gets a pane sized to fit). Terminals, desktops and websites all split the same way.
+- **Move around:** <kbd>Alt</kbd>+arrows focus the next pane that way, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows swap the pane with it, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows move its edge (Settings › Terminal sets how far).
+- **Saved layouts:** the Saved layouts button in the title bar saves what's on screen under a name ("Prod web tier"): the sessions, their panes, the tabs' names and the panes' sizes. Open it later in one click, or from the command palette, and each session comes back in its pane, named and sized as it was. Every workspace has the same ones.
+- **A window of its own:** right-click a terminal or RDP tab › Move to a new window. The session goes on there, with nothing around it. Right-click in it (<kbd>Ctrl</kbd>+right-click on a remote desktop) or close the window to put it back.
+- **Broadcast:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> (A for "all"). What you type in one terminal goes to every ticked terminal tab too, encoded for each tab's own terminal modes, and each is outlined so you see where your keys land.
 
 ## In a terminal
 
 | Key | Does |
 |---|---|
 | Select text | Copies it (Settings › Terminal can turn this off) |
-| Right-click, <kbd>Shift</kbd>+<kbd>Insert</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Paste |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | Copy the selection |
+| Right-click, <kbd>Shift</kbd>+<kbd>Insert</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>⌘V</kbd>) | Paste |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd>) | Copy the selection |
 | <kbd>Shift</kbd>+<kbd>PgUp</kbd> / <kbd>Shift</kbd>+<kbd>PgDn</kbd>, mouse wheel | Scroll back |
 | <kbd>Shift</kbd> + drag | Select, even when the program uses the mouse |
-| <kbd>Ctrl</kbd> + click a link | Open it in your browser |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | Find in the scrollback: <kbd>Enter</kbd> for older matches, <kbd>Shift</kbd>+<kbd>Enter</kbd> for newer, <kbd>Esc</kbd> closes |
+| <kbd>Ctrl</kbd> + click a link (<kbd>⌘</kbd>-click) | Open it in your browser: web addresses in the text, and links programs print with OSC 8 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> (<kbd>⌘F</kbd>) | Find in the scrollback: <kbd>Enter</kbd> for older matches, <kbd>Shift</kbd>+<kbd>Enter</kbd> for newer, <kbd>Esc</kbd> closes |
 | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | This tab's font bigger, smaller, back to normal |
+| <kbd>Ctrl</kbd>+wheel (<kbd>⌘</kbd>+wheel) | This tab's font bigger or smaller |
 | <kbd>R</kbd> after a session ends | Reconnect in the same terminal; the earlier output stays above |
-| <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Backspace</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd> after a session ends | Close the tab |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Backspace</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd> after a session ends or fails to connect | Close the tab (on a remote desktop that couldn't connect too) |
 
-- SSH sessions reconnect by themselves when a connection drops. They take the SSH agent (OpenSSH, or Pageant on Windows), key files, passwords and keyboard-interactive logins, and jump hosts.
-- The **status bar** under each pane shows where your keys go, the connection, how long it's been up, and for SSH the cipher and a live round trip.
+- **Every terminal's font** with the wheel: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+wheel changes the font size in Settings › Terminal, for all of them. It's off until you give it keys; Settings › Shortcuts binds both wheel zooms to any of <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Shift</kbd> or Meta with the wheel.
+- **Pictures** that programs print show in the terminal: kitty, sixel and OSC 1337 images.
+- The **status bar** under each pane shows where your keys go, the connection, how long it's been up, for SSH the negotiated cipher and a live round trip, and the terminal's size. Settings › General hides it.
+- **Scroll bar:** Settings › Terminal adds one, to see and drag where you are in the scrollback. Scrolled back, new output leaves what you're reading where it is, unless you turn on "Scroll to the bottom on output".
 - **Highlight rules** colour words like `ERROR` and `WARN` and IP addresses in output; see [[Customization]].
 - **Logging:** Settings › Terminal › Logging saves what each terminal tab shows to a text file.
-- **VS Code:** right-click an SSH, local shell or AI agent tab › Open the folder in VS Code. An SSH session's folder opens on its host through VS Code's Remote-SSH extension. VS Code's `code` command has to be on your PATH.
+
+### Open in VS Code
+
+Right-click an SSH, local shell or AI agent tab › Open the folder in VS Code. VS Code's `code` command has to be on your PATH.
+
+- A local folder opens as it is. An SSH session's opens on its host through VS Code's Remote-SSH extension, as the session's user and port. VS Code signs in by itself (keys and agent, or it asks for the password); a jump host or key file has to be in `~/.ssh/config` for it.
+- The folder is the shell's: as the shell reports it (see [Files](#files)), else, on a Linux host, the one it is in, asked over the same connection; else your home folder on the host, or the tab's starting folder.
 
 ## Remote desktops
 
 **RDP** and **VNC** open in a tab and split into panes like terminals.
 
-- RDP signs in with NLA, reconnects by itself after a network drop, and lets go of held keys when the tab loses the keyboard. <kbd>Shift</kbd>+<kbd>Insert</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> types your local clipboard into the desktop.
-- The file panel opens an RDP host's shared folders (SMB) with the desktop's login, or asks which account (Settings › Defaults, or per session).
-- VNC isn't encrypted, and every connection says so over the desktop, unless it goes through an SSH gateway or a tunnel.
+- **RDP** (IronRDP) signs in with NLA (NTLM), and you confirm the server's key the first time. It reconnects by itself after a network drop (a laptop waking up, a router restarting). Typing, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> chords and the mouse go to the desktop; keys held when the tab loses the keyboard are let go there, so none stays stuck. Caps, Num and Scroll Lock follow this computer's, and pasted and typed text arrives intact, accents and AltGr characters included.
+- <kbd>Shift</kbd>+<kbd>Insert</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> types your local clipboard into an RDP desktop; the clipboard itself isn't shared.
+- The file panel opens an RDP host's shared folders (SMB) once the desktop is connected, with the desktop's login, or asks which account (Settings › Defaults, or per session). A session can turn its shared folders off: its settings › Advanced.
+- **VNC** (vnc-rs) speaks ZRLE, TRLE, CopyRect and Raw, and takes a VNC password, remembered if you like (Settings › Saved logins). The desktop follows the pane's size where the server allows it.
+- VNC isn't encrypted, and every connection says so over the desktop, unless it goes through an SSH gateway or a tunnel's local port.
 
 ## Websites and BMC consoles
 
-Browser sessions open in your default browser, or in a tab: Settings › Browser › Embedded. In a tab, each website session keeps its own cookies and sign-ins, pages are kept from timing out, and a website can reach internal hosts through its login's SSH gateway. **BMC consoles** (Supermicro and iDRAC) open the same way, signed in with the session's login, and keep nothing once closed.
+Browser sessions open in your default browser, or in a tab: Settings › Browser › Embedded. A tab uses the system's own browser engine (WebView2 on Windows, WebKit on macOS and Linux), as a native view that follows its pane.
+
+- **Its own cookies:** each website session keeps its own cookies and sign-ins, kept when xtermium restarts, in a profile of its own in the data folder. A deleted session's profile goes at the next start.
+- **Private:** BMC consoles and websites that aren't saved browse privately and keep nothing once closed.
+- **Kept awake:** pages are kept from timing out, with a mouse move now and then and a quiet request for the page.
+- **Through a gateway:** a website can reach internal hosts through its login's SSH gateway.
+- **Out of the way:** pages can't reach xtermium itself, and while a dialog or menu is over the tab, the page steps aside so it doesn't cover it.
+- **Its icon:** a website session without an icon of its own takes the site's (its favicon) when it's saved or opened; "Website icon" in the session editor fetches it again.
+
+**BMC consoles** (Supermicro and iDRAC) open the same way, signed in with the session's login.
 
 ## Files
 
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> shows the file panel: SFTP for SSH and VNC tabs, shared folders for RDP tabs. Browse, download (to your Downloads folder), drag files in to upload, rename, delete and make folders.
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> shows the file panel: SFTP for SSH and VNC tabs, shared folders for RDP tabs. Browse, download (to your Downloads folder), drag files in to upload, rename, delete and make folders, with progress bars.
 
-The panel follows the shell's folder when the shell reports it. fish does by itself; for bash, add this to `~/.bashrc` (for zsh, the same in `precmd`):
+- An SSH tab's panel uses the same connection. A VNC tab's opens an SSH connection of its own to the desktop's host, as its shared login's user, through the login's gateway.
+- A panel is named and coloured as its tab is. With several tabs on screen (split panes, broadcast), three panels show at most: the focused pane's and the first others. With more tabs than that, a chip under the panels for each tab picks whose to show.
+
+The panel follows the shell's folder when the shell reports it (OSC 7), and so does Open in VS Code. fish does by itself; for bash, add this to `~/.bashrc` (for zsh, the same in `precmd`):
 
 ```sh
 PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
@@ -79,9 +119,12 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 
 ## Tunnels
 
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> opens the tunnels: **local** (a port here to a host the server reaches), **remote** (a port on the server back to a host you reach) and **dynamic** (a SOCKS5 proxy here). Each shows its traffic live: throughput each way, connections, bytes and the last 60 seconds.
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Linux: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) opens the tunnels: **local** (a port here to a host the server reaches), **remote** (a port on the server back to a host you reach) and **dynamic** (a SOCKS5 proxy here). Each shows its traffic live: throughput each way, active and total connections, bytes and the last 60 seconds.
 
-A tunnel whose connection drops connects again by itself while its local port stays open. Tunnels can start when xtermium opens. New tunnels listen on `127.0.0.1`; imported ones keep the address from the file, which is often `0.0.0.0`, reachable from your network: check them.
+- A tunnel whose connection drops connects again by itself while its local port stays open, waiting 1, 2, 4… up to 30 seconds between tries. Keepalives notice a quiet mobile link within a minute.
+- A 16 MB window per channel keeps gigabit links full, even far away.
+- Tunnels can start when xtermium opens, and can go through their login's SSH gateway.
+- New tunnels listen on `127.0.0.1`; imported ones keep the address from the file, which is often `0.0.0.0`, reachable from your network: check them.
 
 ## Security and backups
 
@@ -92,16 +135,19 @@ A tunnel whose connection drops connects again by itself while its local port st
 - **SSH keys:** Settings › SSH keys lists the key pairs in `~/.ssh` with their public keys to copy, and makes new ones.
 - **Restore points:** Settings › Import and export keeps full copies of everything on this computer: one a day, one before each restore, and any you take. The newest 10 stay.
 
+[[Security]] has the detail: what's stored where, how it's encrypted, the lock and restore points.
+
 ## Sync
 
-Sync is a paid plan; checkout isn’t open yet ([pricing](https://xtermium.com/#pricing)). It keeps your sessions, folders, logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
+Sync is part of **Pro**, xtermium's one paid plan, a hosted service; checkout isn’t open yet ([pricing](https://xtermium.com/#pricing)). Until it is, a passphrase-protected `.xtermium` export moves sessions by hand. Sync keeps your sessions, folders and workspaces, shared logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
 
+- **Only when you tick them** (Settings › Account and sync): your settings, backgrounds, and the passwords you chose to remember ("Saved logins and passwords").
 - **End to end:** it uploads the same encrypted files your data folder holds. The server can't read sessions, hosts, users or tags.
 - **Signing in** happens in your browser, with Google, GitHub or Discord, by approving a code xtermium shows; xtermium never sees those credentials. Settings › Account and sync signs in and out.
 - **A recovery passphrase comes first.** A new computer opens your data with it; devices never send each other keys.
 - **When:** at start and on "Sync now", never on its own otherwise. If only one side changed, its copy replaces the other, so deletions carry over. If both changed, nothing is merged: xtermium shows both sides and you keep one.
 
-The format and the API are in the app's [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md).
+The sync server is proprietary and not in the app's repository; the app talks to it through the open API in [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md), which also has the format.
 
 ## Terminal Co-op
 

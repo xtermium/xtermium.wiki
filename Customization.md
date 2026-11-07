@@ -6,7 +6,7 @@ Settings › Appearance:
 
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
-- **Window effect:** Acrylic or Mica on Windows, vibrancy on macOS, plain transparency elsewhere, with **Window opacity** and **Terminal opacity**.
+- **Window effect:** None, or Transparent, which comes with one **Opacity** setting, the same for the sidebar, the bars and terminals.
 - **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
@@ -95,7 +95,9 @@ Settings › General:
 - Keep running in the tray when the window is closed, so tabs and background tasks go on.
 - Reopen the tabs that were open when xtermium closed (they start new connections).
 - Show the status bar under each pane.
-- Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped.
+- Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
+- Start typing on the start screen to open a local shell.
+- Run above the normal process priority (may need administrator rights; turning it off takes a restart).
 - Open a session with one click; remember which folders are open in the sidebar.
 
 Settings › Terminal: the scrollback's length, copy on select, right-click pastes, trimming whitespace from what you paste, a scroll bar, scrolling to the bottom on output, and how far the keyboard moves a pane's edge.

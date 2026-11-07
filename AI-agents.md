@@ -25,7 +25,9 @@ The mode becomes each tool's own flags:
 | Cursor CLI | `--mode ask` | (its default) | `--force` |
 | OpenCode | (its default) | (its default) | `--auto` |
 
-**xtermium's tools come built in.** While Settings › MCP is on, an agent started from an AI agent session gets xtermium's MCP server without any setup, with the token in its environment rather than on its command line. Ask it to check a server, and it can open the session, run commands and read what they print.
+**xtermium's tools come built in.** While Settings › MCP is on, Claude Code, Codex, OpenCode and GitHub Copilot started from an AI agent session get xtermium's MCP server without any setup, with the token in their environment rather than on their command line. Cursor's CLI takes servers only from its own `mcp.json` files, so it and custom commands don't. Ask one to check a server, and it can open the session, run commands and read what they print.
+
+**Fewer tokens per agent.** Under **MCP servers**, each session lists the MCP servers its tool would start in its folder, xtermium's among them, and leaves the ones you untick off in that session only, without changing the tool's own settings (Claude Code, Codex, OpenCode and GitHub Copilot; Cursor's CLI has no way to). A server turned off isn't started, so its tools' descriptions never reach the model. **Skills** works the same way for the skills the tool would load there (Claude Code, Codex and OpenCode): one you untick isn't listed to the agent. Turning off what a session doesn't need cuts what its agent spends on every turn.
 
 Agent tabs are invisible to automation: one agent can't read or type into another agent's tab. Right-click an agent tab › Open the folder in VS Code opens its working folder.
 
@@ -65,10 +67,13 @@ On the network, the commands start Node-based assistants with certificate checks
 
 - **Terminals:** list sessions and tabs; open a saved session, a local shell or an address; run a command, read the screen, wait for text, type, press keys, click, scroll, close.
 - **Remote desktops (RDP, VNC):** take a screenshot, then click, move, drag, scroll, type and press keys at desktop pixels.
-- **Websites:** open an address; read the page and its numbered elements; click, fill fields, go back, forward or elsewhere; run a script in the page; on Windows, take a screenshot. All through the tab itself.
+- **Websites:** open an address; read the page and its numbered elements; click, fill fields, go back, forward or elsewhere; run a script in the page; on Windows, take a screenshot. All through the tab itself, with no browser or DevTools of their own.
+- **Sessions and folders:** rename, move, recolour and re-icon them, seeing their colours and icons first.
 - **Tunnels:** list, start and stop them.
 - **Workspaces:** list and switch them, clone and sync them, move sessions between them.
 - **And:** list shared logins (never their passwords), open saved layouts, move tabs to their own window and back, keep restore points.
+
+**Never seen:** passwords and AI agent tabs. **While xtermium is locked** (Settings › Security), every tool answers that it's locked; the MCP handshake still works, so assistants keep the server and carry on after you unlock.
 
 ## The command line
 
@@ -112,4 +117,4 @@ xtermium tunnel start|stop <name>      start or stop a tunnel
 xtermium restore-point                 keep a restore point of everything now
 ```
 
-On Windows, Settings › General can add **Open in xtermium** to folders in File Explorer: a local shell starts in that folder, in the running xtermium if there is one.
+On Windows, Settings › General can add **Open in xtermium** to folders in File Explorer (a folder, its background, a drive): a local shell starts in that folder, in the running xtermium if there is one.
