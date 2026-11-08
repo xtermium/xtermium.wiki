@@ -108,7 +108,7 @@ Browser sessions open in your default browser, or in a tab: Settings › Browser
 
 ## Files
 
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> shows the file panel: SFTP for SSH and VNC tabs, shared folders for RDP tabs. Browse, download (to your Downloads folder), drag files in to upload, rename, delete and make folders, with progress bars.
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> shows the file panel: SFTP for SSH and VNC tabs, shared folders for RDP tabs (for an AI agent tab, its [session history](AI-agents#session-history) instead). Browse, download (to your Downloads folder), drag files in to upload, rename, delete and make folders, with progress bars.
 
 - An SSH tab's panel uses the same connection. A VNC tab's opens an SSH connection of its own to the desktop's host, as its shared login's user, through the login's gateway.
 - A panel is named and coloured as its tab is. With several tabs on screen (split panes, broadcast), three panels show at most: the focused pane's and the first others. With more tabs than that, a chip under the panels for each tab picks whose to show.

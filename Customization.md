@@ -98,6 +98,7 @@ Settings › General:
 - Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
 - Type a command on the start screen and press Enter to run it in a shell, and which shell (**Shell for it**; empty: Local shell's program).
 - Run above the normal process priority (may need administrator rights; turning it off takes a restart).
+- **AI agents in this workspace:** a system prompt added to every AI agent session of the workspace you're in ([AI agents](AI-agents#ai-agent-sessions)).
 - Open a session with one click; remember which folders are open in the sidebar.
 
 Settings › Terminal: the scrollback's length, copy on select, right-click pastes, trimming whitespace from what you paste, a scroll bar, scrolling to the bottom on output, and how far the keyboard moves a pane's edge.

@@ -2,32 +2,51 @@ xtermium works with AI agents two ways: it runs coding agents in tabs of their o
 
 ## AI agent sessions
 
-An AI agent session runs an agent's command-line tool in a local terminal tab. Make one with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> › AI agent.
+An AI agent session runs an agent's command-line tool in a local terminal tab, with the model, mode, effort, MCP servers, skills, working folder, extra arguments and environment variables you choose for that session. Make one with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> › AI agent.
+
+**Nothing in a session changes the tool's own settings on your computer.** Every choice is handed to the tool for that run only, as its flags, a one-run settings file in xtermium's data folder, or environment variables. Your own configuration of Claude Code, Codex or omp stays as it is, and the tool behaves as usual when you start it from another terminal.
 
 | Field | What it does |
 |---|---|
-| Tool | Claude Code, Codex, OpenCode, GitHub Copilot, Cursor CLI, or Custom command (any program, such as `aider --model sonnet`) |
+| Tool | Claude Code, Codex, omp (Oh My Pi, [omp.sh](https://omp.sh)), or Custom command for any other agent (such as `aider --model sonnet`, or `opencode`) |
 | Mode | How much the agent asks: Ask before edits and commands · Edit freely, ask before commands · Run everything without asking · The tool's default |
-| Effort | Claude Code and Codex only: low, medium, high, xhigh or max |
+| Effort | low, medium, high, xhigh or max; how hard the model thinks (omp calls it the thinking level) |
 | Model | Empty for the tool's default, or a model name the tool knows |
 | Arguments | Anything else for the tool, such as `--continue`; they come last, so they win |
 | Working folder | Where it starts; your home folder if empty |
+| Environment | Variables for the tool, one `NAME=value` a line, such as `ANTHROPIC_BASE_URL=http://127.0.0.1:4000`; they go over the ones xtermium sets, so they win |
+| MCP servers | The servers the tool would start in that folder, listed by name; untick one and it stays off in that session (Claude Code and Codex) |
+| Skills | The skills the tool would load there, listed by name; untick one and the agent isn't told of it in that session (Claude Code, Codex and omp) |
 
-Install the tool first: its command has to be on your PATH. Cursor's CLI installs as the command `agent`.
+Install the tool first: its command has to be on your PATH. On macOS and Linux xtermium asks your login shell for its environment once at start, so a tool that Homebrew, nvm or `~/.local/bin` puts on the PATH of your terminal is found even when xtermium was started from the desktop, and the keys your shell exports reach the agent too. On Windows a tool npm installs as a `.cmd` file (such as `claude.cmd`) is run through `cmd`, so it starts like any other.
 
-The mode becomes each tool's own flags:
+The mode, effort and model become each tool's own flags:
 
-| Tool | Ask before edits and commands | Edit freely, ask before commands | Run everything without asking |
-|---|---|---|---|
-| Claude Code | `--permission-mode default` | `--permission-mode acceptEdits` | `--permission-mode auto` |
-| Codex | `--ask-for-approval on-request --sandbox read-only` | `--ask-for-approval on-request --sandbox workspace-write` | `--ask-for-approval never --sandbox workspace-write` |
-| GitHub Copilot | (its default) | `--allow-tool write` | `--allow-all-tools` |
-| Cursor CLI | `--mode ask` | (its default) | `--force` |
-| OpenCode | (its default) | (its default) | `--auto` |
+| Tool | Ask before edits and commands | Edit freely, ask before commands | Run everything without asking | Effort | Model |
+|---|---|---|---|---|---|
+| Claude Code | `--permission-mode manual` | `--permission-mode acceptEdits` | `--permission-mode auto` | `--effort <level>` | `--model <name>` |
+| Codex | `--ask-for-approval on-request --sandbox read-only` | `--ask-for-approval on-request --sandbox workspace-write` | `--ask-for-approval never --sandbox workspace-write` | `-c model_reasoning_effort="<level>"` | `--model <name>` |
+| omp | `--approval-mode always-ask` | `--approval-mode write` | `--approval-mode yolo` | `--thinking <level>` | `--model <name>` |
 
-**xtermium's tools come built in.** While Settings › MCP is on, Claude Code, Codex, OpenCode and GitHub Copilot started from an AI agent session get xtermium's MCP server without any setup, with the token in their environment rather than on their command line. Cursor's CLI takes servers only from its own `mcp.json` files, so it and custom commands don't. Ask one to check a server, and it can open the session, run commands and read what they print.
+Codex sessions run with `--no-daemon`: without Codex's shared background server, the session's servers and settings hold for that session alone instead of for every Codex on your computer. This needs a Codex that knows the flag (0.167 does). Claude Code's modes are those of Claude Code 2.1; an older one that still calls the first mode `default` can be given `--permission-mode default` under Arguments instead.
 
-**Fewer tokens per agent.** Under **MCP servers**, each session lists the MCP servers its tool would start in its folder, xtermium's among them, and leaves the ones you untick off in that session only, without changing the tool's own settings (Claude Code, Codex, OpenCode and GitHub Copilot; Cursor's CLI has no way to). A server turned off isn't started, so its tools' descriptions never reach the model. **Skills** works the same way for the skills the tool would load there (Claude Code, Codex and OpenCode): one you untick isn't listed to the agent. Turning off what a session doesn't need cuts what its agent spends on every turn.
+**xtermium's tools come built in.** While Settings › MCP is on, Claude Code and Codex started from an AI agent session get xtermium's MCP server without any setup: Claude Code through a one-run `--mcp-config` file, Codex through per-run `-c mcp_servers.xtermium.*` overrides, with the token in their environment (`XTERMIUM_TOKEN`) rather than on their command line or in any file. omp takes servers only from its own `mcp.json` files, so it and custom commands don't get it by themselves. For omp, add it once to `~/.omp/agent/mcp.json`, with the token from Settings › MCP › Copy, and every omp session has it:
+
+```json
+{ "mcpServers": { "xtermium": { "type": "http", "url": "http://127.0.0.1:8721/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
+```
+
+Ask an agent to check a server, and it can open the session, run commands and read what they print.
+
+**Fewer tokens per agent.** Under **MCP servers**, each session lists the MCP servers its tool would start in its folder, xtermium's among them, and leaves the ones you untick off in that session only: Claude Code through `deniedMcpServers` in a one-run settings file (plugins' and claude.ai connectors' servers too), Codex through `-c mcp_servers.<name>.enabled=false`. A server turned off isn't started, so its tools' descriptions never reach the model. **Skills** works the same way for the skills the tool would load there: Claude Code through `skillOverrides`, Codex through `skills.config`, omp through `--skills`, which names the ones that stay on (its folders are read again when the tab opens, so a skill you add later stays on too). A server or skill the list doesn't know of can be turned off by name under "another by name". Turning off what a session doesn't need cuts what its agent spends on every turn. omp has no per-run switch for a single MCP server without editing its files, so its sessions list skills only.
+
+Sessions saved with OpenCode, GitHub Copilot or Cursor's CLI, which were built in before, open as before: they became custom commands with the same flags.
+
+**A system prompt for the workspace.** Settings › General › **AI agents in this workspace** holds a prompt that every AI agent session of that workspace gets as it opens, added to the tool's own prompt, never in its place: Claude Code and omp as an appended system prompt (a file xtermium writes in its data folder for that run), Codex as `developer_instructions`. Each workspace has its own; a custom command doesn't get it; the tools' settings don't change.
+
+### Session history
+
+With an AI agent tab focused, the tab bar's panel button (the File Browser's place) or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> opens **Session history** at the right: the past conversations of that tool in the tab's working folder, read from the tool's own session files, latest used first, each with its title, when it started, when it was last used and the transcript's size. Click one, or its ▶, and it goes on in a new tab of the same session (Claude Code `--resume`, Codex `resume`, omp `--resume`). **Rename** keeps the name in xtermium's own data (the tool's file stays as it is; an empty name takes the tool's own back). **Delete** removes the tool's transcript, after a question, and can't be undone. Where each tool keeps them: Claude Code in `~/.claude/projects/<folder>/`, with its own titles; Codex in `~/.codex/sessions/`, named as in its `session_index.jsonl` (its subagents' threads left out); omp in `~/.omp/agent/sessions/`. More than eight conversations get a search field.
 
 Agent tabs are invisible to automation: one agent can't read or type into another agent's tab. Right-click an agent tab › Open the folder in VS Code opens its working folder.
 
@@ -41,7 +60,7 @@ Settings › MCP › **Let AI assistants and scripts control xtermium** starts a
 - **Port:** 8721 unless you change it.
 - **Token:** Show, Copy, or New token (the old one stops working).
 
-The page has a ready command for each assistant, with Copy and Run buttons: Claude Code, Gemini CLI, Copilot CLI, opencode, Codex and VS Code. For Claude Code it reads:
+The page has a ready command for each assistant, with Copy and Run buttons: Claude Code, Gemini CLI, Copilot CLI, opencode, Codex, VS Code and omp. For Claude Code it reads:
 
 ```sh
 claude mcp add --transport http xtermium http://127.0.0.1:8721/mcp --header "Authorization: Bearer <token>"
