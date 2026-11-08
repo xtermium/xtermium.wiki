@@ -11,4 +11,6 @@ xtermium is a terminal with a session manager, for Windows, Linux and macOS. SSH
 
 Keys, paths and menu names are written as the app shows them. In the app, point at any button to see what it does and its shortcut.
 
+Sync, sign-in or Terminal Co-op not working? First look at [status.xtermium.com](https://status.xtermium.com): it checks sign-in, sync, Terminal Co-op, releases, payments and the website every five minutes, and shows any outage.
+
 Something wrong? Settings › Troubleshoot makes a bundle, a `.zip` of plain-text files about your installation (version, system, settings without secrets, counts of what's stored and open), to send to [support@xtermium.com](mailto:support@xtermium.com). Your user and computer names, your home folder and any email or IP address are taken out before it's written. Or open an issue on [GitHub](https://github.com/xtermium/xtermium/issues).
