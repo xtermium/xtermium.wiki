@@ -9,6 +9,7 @@ Settings › Appearance:
 - **Window effect:** None, or Transparent, which comes with one **Opacity** setting, the same for the sidebar, the bars and terminals.
 - **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
+- **Logo link:** an `https://` (or `http://`) address; a click on the start screen's logo then opens it in your browser. Empty by default: the logo is just a picture.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
 - **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on.
 
@@ -78,7 +79,6 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> | <kbd>⌘,</kbd> |
 | Larger / smaller / default terminal font | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | <kbd>⌘=</kbd> / <kbd>⌘-</kbd> / <kbd>⌘0</kbd> |
 | Zoom the tab's text | <kbd>Ctrl</kbd>+wheel | <kbd>⌘</kbd>+wheel |
-| Full screen | <kbd>F11</kbd> | <kbd>⌃⌘F</kbd> |
 | Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>⇧⌘K</kbd> |
 
 Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, and Switch between light and dark. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's; Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
@@ -96,7 +96,7 @@ Settings › General:
 - Reopen the tabs that were open when xtermium closed (they start new connections).
 - Show the status bar under each pane.
 - Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
-- Start typing on the start screen to open a local shell.
+- Type a command on the start screen and press Enter to run it in a shell, and which shell (**Shell for it**; empty: Local shell's program).
 - Run above the normal process priority (may need administrator rights; turning it off takes a restart).
 - Open a session with one click; remember which folders are open in the sidebar.
 

@@ -1,19 +1,20 @@
 The window has four parts: the **title bar**, the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, <kbd>⇧⌘P</kbd> on macOS) reaches everything and finds sessions, tabs, tunnels, snippets and layouts by name; point at any button to see what it does and its shortcut, and menus show their items' shortcuts too. Keys here are Windows' and Linux's; [[Customization]] lists each one's macOS key.
 
-- **The title bar:** xtermium draws its own, so Windows, Linux and macOS look alike (macOS keeps its three buttons). At its start, the button that collapses and expands the sidebar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), a local shell, tunnels, saved layouts and New session. In its middle, a search button that finds a session, and a field naming the tab you're typing into: click it for the command palette. The arrow at the field's end switches workspace. At its end, the layouts.
+- **The title bar:** xtermium draws its own, so Windows, Linux and macOS look alike (macOS keeps its three buttons). At its start, the button that collapses and expands the sidebar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), a local shell, tunnels, saved layouts and New session. In its middle, a field naming the tab you're typing into: click it for the command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> finds a session). The arrow at the field's end opens the workspace picker. At its end, the layouts. A right-click on the bar's free space, or on the mark, opens the window's menu (on Windows the system's own: Restore, Move, Size, Minimize, Maximize, Close; on Linux Minimize, Maximize and Close).
 - **The sidebar's foot:** Settings, the lock (once a way to unlock is set), Terminal Co-op (with Pro) and your account.
 
 ## Getting started
 
 A new install shows a **Getting started** list on the start screen: eight first steps, most important first (a local shell, your first server, the command palette, panes, a tunnel, broadcast, the lock, sync). Click one to do it; it ticks itself once done, and the next one stands out. **Hide** puts the list away (with Undo); Settings › General › Getting started shows it again, and **Start over** clears its ticks. It shows only while no tab is open.
 
-With no tab open, you can also just start typing on the start screen: a local shell opens and gets everything you typed, the first key included. Settings › General can turn this off.
+With no tab open, you can also type a command on the start screen: it shows after the `~/xtermium $` prompt as you type (<kbd>Backspace</kbd> edits, <kbd>Esc</kbd> clears), and <kbd>Enter</kbd> opens a shell and runs it there. The shell is Local shell's program, or the one Settings › General › **Shell for it** names (arguments allowed, e.g. `wsl.exe -d Debian`). Settings › General can turn this off.
 
 ## Sessions
 
 A session is a saved connection: one of SSH, Shell, Serial, RDP, VNC, BMC console, Telnet, WinRM, Browser or AI agent. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> makes one.
 
-- **Open** one with a double-click (Settings › General can make it one click). Right-click it to edit, duplicate or delete it.
+- **Open** one with a double-click (Settings › General can make it one click). Right-click it to edit, duplicate or delete it. A session with a tab open wears a green dot on its icon (hollow once the connection is gone); the session of the tab you're typing into has its row lifted, with an amber edge.
+- **Width:** drag the sidebar's edge. Double-click it and the sidebar fits the rows on show: the longest name among the open folders' sessions and folders, their icons and a folder's tags and count, with a little air; sessions inside closed folders don't count.
 - **Connect without saving:** type an address into the command palette, such as `me@host:2222`, `rdp://host` or `telnet switch1`.
 - **Find** one with the title bar's search button, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> from anywhere: the command palette opens on its Sessions filter and matches names, addresses, folders and folder tags. <kbd>Enter</kbd> opens the session.
 - **Folders:** right-click one to rename it, tag it, add a session to it, export it or delete it. The palette finds every session under a matching tag, parent folders included, so a `prod` tag on a folder marks everything in it.
@@ -25,7 +26,7 @@ A session is a saved connection: one of SSH, Shell, Serial, RDP, VNC, BMC consol
 
 A login can also carry an **SSH gateway** (host, port, user, and a password or key). SSH sessions without a jump host of their own hop through it, RDP and VNC reach their host through a port forwarded over it, tunnels can go through it, and website sessions (which can pick a login for this) send every request through it as a SOCKS proxy, internal host names included.
 
-**Workspaces** keep sessions and folders apart, say Work and Home. Switch with the arrow at the end of the title bar's field; Settings › Workspaces adds, renames and deletes them. Shared and saved logins, tunnels, snippets, layouts, trusted keys and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
+**Workspaces** keep sessions and folders apart, say Work and Home. The arrow at the end of the title bar's field opens the workspace picker: a search field, the workspace you're in (ticked), the others by name, ten to a page (**Previous** and **Next**, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd>); type a name no workspace has and the first row creates it and switches to it. Settings › Workspaces adds, renames and deletes them. Shared and saved logins, tunnels, snippets, layouts, trusted keys and settings are the same in every workspace. Right-click sessions or folders › Move to workspace… moves them.
 
 - **Clone** copies a workspace's sessions and folders, as "Work (clone)".
 - **Sync** brings one workspace's sessions and folders into another: what both have is updated, what's new is added, nothing is removed, and a restore point is kept first.
@@ -156,6 +157,7 @@ Terminal Co-op is part of Pro. It shares tabs with up to two other signed-in peo
 
 - **Joining:** give the ring's passcode to the others and say yes as each asks to join. A passcode works for ten minutes; make a new one in the ring's dialog.
 - **Sharing a tab:** right-click one of your tabs › Share with the ring. Terminals, remote desktops (RDP or VNC) and, on Windows, websites can be shared; AI agent tabs can't. A shared tab opens as a tab of its own for the others, at your size. Everyone's pointer shows over it with their picture.
+- **Who is who:** each person in the ring wears one colour on every computer: the owner amber, each guest their own from a fixed set (no two guests share one while colours are left). It rings their picture in the Co-op dialog, and their pointer and selection in a shared tab wear it.
 - **Your own selection in a shared terminal:** everyone selects on their own. Everyone sees everyone's: each person's highlight shows over the tab in their ring colour (the colour of their pointer), the owner's too. Selecting never changes anyone else's selection. Drag to select, double-click for a word, triple-click for a line, hold Alt for a rectangle. When the program in the tab uses the mouse (htop, vim), a plain drag goes to the program; hold Shift to select instead.
 - **Copy and paste in a shared terminal:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd>) copies your selection to your own clipboard, and so does finishing a selection if you have copy on select on. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, <kbd>Shift</kbd>+<kbd>Insert</kbd> (<kbd>⌘V</kbd>) or a right-click (if you paste with it) pastes from your own clipboard. A paste arrives as a paste, so a shell doesn't run it line by line.
 - **Limits:** one paste is at most 128 KB; a longer one is refused with a message. A copy is cut at 512 KB, and xtermium says so.
