@@ -75,7 +75,7 @@ cargo audit && (cd rdp && cargo audit) && npm audit
 
 `cargo fmt --check` already reports differences on `main`: format what you change, not whole files.
 
-The tests include an end-to-end SSH run against an in-process server: host-key prompt, password auth, shell, SFTP and a local tunnel. They also cover the importer, the RDP wire protocol and key scancodes, the SOCKS5 handshake, broadcast key encoding, and highlight rules. `npm run check` type-checks the interface, and `npm test` runs the interface's own tests.
+The tests include an end-to-end SSH run against an in-process server: host-key prompt, password auth, shell, SFTP and a local tunnel. They also cover the importer, the RDP wire protocol and key scancodes, the SOCKS5 handshake, broadcast key encoding, and highlight rules. `npm run check` type-checks the interface, and `npm test` runs the interface's own tests, among them one that fails when a tracked file carries a home folder with a user name, a private key, a certificate or a known token format (nothing personal or secret is committed; `CONTRIBUTING.md`).
 
 ## Security notes
 
