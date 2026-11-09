@@ -15,8 +15,8 @@ An AI agent session runs an agent's command-line tool in a local terminal tab, w
 | Arguments | Anything else for the tool, such as `--continue`; they come last, so they win |
 | Working folder | Where it starts; your home folder if empty |
 | Environment | Variables for the tool, one `NAME=value` a line, such as `ANTHROPIC_BASE_URL=http://127.0.0.1:4000`; they go over the ones xtermium sets, so they win |
-| MCP servers | The servers the tool would start in that folder, listed by name; untick one and it stays off in that session (Claude Code and Codex) |
-| Skills | The skills the tool would load there, listed by name; untick one and the agent isn't told of it in that session (Claude Code, Codex and omp) |
+| MCP servers | The servers the tool would start in that folder, listed by name, plugins' servers among them as `plugin:<plugin>:<server>`; untick one and it stays off in that session (Claude Code and Codex). **All off** then ticking the few you want is quickest; **All on** turns every one back on |
+| Skills | The skills the tool would load there, listed by name; untick one and the agent isn't told of it in that session (Claude Code, Codex and omp). **All on** and **All off** work here too |
 
 Install the tool first: its command has to be on your PATH. On macOS and Linux xtermium asks your login shell for its environment once at start, so a tool that Homebrew, nvm or `~/.local/bin` puts on the PATH of your terminal is found even when xtermium was started from the desktop, and the keys your shell exports reach the agent too. On Windows a tool npm installs as a `.cmd` file (such as `claude.cmd`) is run through `cmd`, so it starts like any other.
 
