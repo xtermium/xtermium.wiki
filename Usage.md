@@ -105,7 +105,19 @@ Browser sessions open in your default browser, or in a tab: Settings › Browser
 - **Out of the way:** pages can't reach xtermium itself, and while a dialog or menu is over the tab, the page steps aside so it doesn't cover it.
 - **Its icon:** a website session without an icon of its own takes the site's (its favicon) when it's saved or opened; "Website icon" in the session editor fetches it again.
 
-**BMC consoles** (Supermicro and iDRAC) open the same way, signed in with the session's login.
+**BMC consoles** open the same way, signed in with the session's login, and show the BMC's own HTML5 console over its page, filling the tab. The vendor picks how the tab signs in and where the console is:
+
+| Vendor | BMCs | Console |
+|---|---|---|
+| Supermicro | X11 and newer boards (HTML5 iKVM) | the iKVM page, scaled to the tab |
+| Dell iDRAC | iDRAC 7 and 8 with Virtual Console › Plug-in Type set to HTML5 | the virtual console; its own port (5900) goes through a local relay that trusts only the BMC's pinned certificate |
+| HPE iLO | iLO 4 with firmware 2.70 or newer, iLO 5 | the HTML5 Integrated Remote Console (`/irc.html`) |
+| AMI MegaRAC | boards with the MegaRAC SP-X web interface: ASUS ASMB10 and ASMB11 iKVM, Gigabyte, ASRock Rack and others | H5Viewer, its screen scaled to fill the tab and centred |
+
+- The login is filled in once; a refused password shows the form again for you to sign in by hand, and the console still opens afterwards.
+- The paste button in the tab's bar types your clipboard into the console as key presses (US layout), paced so the BMC drops none. Automation's `type` and `key` tools and broadcast go the same way.
+- A BMC that hands over a Java console (a `.jnlp` file) can't be shown; the tab says what to change on the BMC.
+- The BMC's self-signed certificate is trusted on first use, like an SSH host key, and a changed one is refused (Settings › Security lists them).
 
 ## Files
 
