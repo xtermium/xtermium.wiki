@@ -1,4 +1,8 @@
-Everything here is in Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>), whose search finds any setting by what it says. Settings › Appearance › Reset appearance and terminal settings puts the look back as it came.
+Everything here is in Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>), whose search finds any setting by what it says. Settings › Appearance › Reset appearance and terminal settings puts the look back as it came, the accent, the broadcast outline and the pane resize step included.
+
+A setting on Settings › Appearance or Settings › Terminal with more than two values ends its row with a reset button once it differs from its default. Its tooltip names the default, such as "Reset to 14", and a reset puts back only that setting and offers Undo.
+
+A new default reaches new installs and people who reset: every save writes all the settings, so what you already have stays.
 
 ## Look
 
@@ -6,12 +10,12 @@ Settings › Appearance:
 
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
-- **Window effect:** None, or Transparent, which comes with one **Opacity** setting, the same for the sidebar, the bars and terminals.
+- **Window effect:** None, or Transparent, which comes with one **Opacity** setting (95% by default), the same for the sidebar, the bars and terminals.
 - **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Logo link:** an `https://` (or `http://`) address; a click on the start screen's logo then opens it in your browser. Empty by default: the logo is just a picture.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
-- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on.
+- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on the dark theme, orange on the light theme, whatever the accent. A colour you pick is used on both, darkened on the light theme if it is pale.
 
 ## Terminal colours
 
@@ -24,8 +28,10 @@ More: **Browse terminal.sexy** searches its catalogue, or **Import** takes a lin
 Settings › Terminal › Font and cursor:
 
 - **Family:** the built-in monospace, or any font installed on your system (a Nerd Font, for example).
-- **Size**, **Line height** and **Pane padding**.
+- **Size**, **Line height** and **Pane padding** (5 px by default).
 - **Cursor:** Block, Bar or Underline, and whether it blinks.
+
+Settings › Terminal › Behaviour sets **Scrollback**, how many lines each terminal keeps: 20,000 by default.
 
 To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or <kbd>Ctrl</kbd>+<kbd>-</kbd> in it, and <kbd>Ctrl</kbd>+<kbd>0</kbd> to go back.
 
@@ -46,6 +52,7 @@ Settings › Terminal › Highlight rules colours words and addresses in termina
 
 - A rule is a regular expression and a colour. Start it with `(?i)` to ignore case, as in `(?i)timeout`.
 - Only text the program printed in the normal colour is coloured; when several rules match, the first one wins.
+- On a light terminal, a rule's colour is darkened just enough to read, keeping its hue, so a yellow turns orange.
 - **Back to the default rules** restores the built-in ones.
 
 ## Shortcuts
