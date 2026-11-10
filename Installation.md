@@ -91,7 +91,6 @@ Main as it stands, built every night it has changed: what the next release will 
 scoop bucket add xtermium https://github.com/xtermium/scoop
 scoop uninstall xtermium          # the release, if it is installed: your data stays
 scoop install xtermium/xtermium-nightly
-scoop config update_nightly true  # once: Scoop then updates nightly builds, by their date
 scoop update xtermium-nightly     # the latest night's build
 ```
 
