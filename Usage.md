@@ -5,7 +5,7 @@ The window has four parts: the **title bar**, the **sidebar** with your sessions
 
 ## Getting started
 
-A new install shows a **Getting started** list on the start screen: eight first steps, most important first (a local shell, your first server, the command palette, panes, a tunnel, broadcast, the lock, sync). Click one to do it; it ticks itself once done, and the next one stands out. **Hide** puts the list away (with Undo); Settings › General › Getting started shows it again, and **Start over** clears its ticks. It shows only while no tab is open.
+A new install shows a **Getting started** list on the start screen: eight first steps, most important first (a local shell, your first server, the command palette, panes, a tunnel, broadcast, the lock, sync). The next step is open, with what it is and **Try it**; click another step to read it, and Try it to do it. Steps tick themselves once done. Once a tab hides the start screen, the **Getting started** pill at the end of the tab bar shows how far you are and opens the list; a step done there brings a toast whose **Show** opens it too, and so does **Getting started** in the command palette. **Hide** puts the list away (with Undo); Settings › General › Getting started shows it again, and **Start over** clears its ticks.
 
 With no tab open, you can also type a command on the start screen: it shows after the `~/xtermium $` prompt as you type (<kbd>Backspace</kbd> edits, <kbd>Esc</kbd> clears), and <kbd>Enter</kbd> opens a shell and runs it there. The shell is Local shell's program, or the one Settings › General › **Shell for it** names (arguments allowed, e.g. `wsl.exe -d Debian`). Settings › General can turn this off.
 
