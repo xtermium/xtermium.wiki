@@ -47,6 +47,14 @@ curl -fsSL https://xtermium.com/install.sh | XTERMIUM_PACKAGE=appimage sh
 
 `XTERMIUM_PACKAGE` takes `deb`, `rpm` or `appimage`. The builds are for x64 and need glibc 2.35 or newer: they are built on Ubuntu 22.04. The files are on the [latest release](https://github.com/xtermium/xtermium/releases/latest) too: the `.deb` for Debian and Ubuntu, the `.rpm` for Fedora, RHEL and openSUSE, and the `.AppImage` for any distribution, with no install.
 
+**On Arch Linux, from the AUR:**
+
+```sh
+yay -S xtermium-bin
+```
+
+[xtermium-bin](https://aur.archlinux.org/packages/xtermium-bin) repackages the release's `.deb`; any AUR helper works, or `git clone https://aur.archlinux.org/xtermium-bin.git`, then `makepkg -si` in it. It follows each release within the hour. Your data stays in `~/.xtermium` through updates and removal.
+
 ## macOS
 
 ```sh
@@ -54,6 +62,16 @@ curl -fsSL https://xtermium.com/install.sh | sh
 ```
 
 It installs the universal app (Apple silicon and Intel) into Applications. Or download the `.dmg` from the [latest release](https://github.com/xtermium/xtermium/releases/latest) and drag xtermium into Applications.
+
+**With Homebrew:**
+
+```sh
+brew tap xtermium/tap
+brew trust xtermium/tap
+brew install --cask xtermium
+```
+
+`brew trust` is Homebrew's own step for a tap that isn't one of its own: it refuses to load a cask from one until you say you trust it. The cask puts the universal app into Applications and the `xtermium` command line on your PATH, and follows each release within the hour (`brew upgrade`). Your data stays in `~/.xtermium` through upgrades and `brew uninstall`; `brew uninstall --zap` deletes it. Until the app is signed, macOS blocks the first open of a Homebrew install as it does a downloaded `.dmg`: Open Anyway, as below.
 
 The macOS app isn't signed or notarized yet: that takes an Apple Developer membership, a yearly fee that waits until community support covers it; sponsoring through [GitHub Sponsors](https://github.com/sponsors/xtonousou) helps pay for it. Until then macOS blocks the first open of a downloaded `.dmg`. Open System Settings › Privacy & Security, scroll to Security, where it says "xtermium" was blocked to protect your Mac, click **Open Anyway** and confirm. The script downloads with curl, which doesn't mark the file as downloaded, so the app it installs shouldn't be blocked. The macOS build is new and hasn't been tried on a Mac yet: if something doesn't work, [open an issue](https://github.com/xtermium/xtermium/issues).
 
@@ -85,7 +103,7 @@ Each release on [GitHub](https://github.com/xtermium/xtermium/releases) lists wh
 
 ## Nightly builds
 
-Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`), and on Windows also through Scoop:
+Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`), and through Scoop on Windows, Homebrew on macOS and the AUR on Arch Linux:
 
 ```powershell
 scoop bucket add xtermium https://github.com/xtermium/scoop
@@ -93,6 +111,18 @@ scoop uninstall xtermium          # the release, if it is installed: your data s
 scoop install xtermium/xtermium-nightly
 scoop update xtermium-nightly     # the latest night's build
 ```
+
+```sh
+brew tap xtermium/tap && brew trust xtermium/tap
+brew uninstall --cask xtermium    # the release, if it is installed: your data stays
+brew install --cask xtermium@nightly
+```
+
+```sh
+yay -S xtermium-nightly-bin       # asks to remove xtermium-bin, if it is installed: your data stays
+```
+
+Each package follows a new nightly build within the hour; until it has, an install can stop on a checksum that no longer matches: try again a little later.
 
 A nightly build installs over the release and opens the same data, so keep a backup you trust (Settings › Import and export › Back up everything…). Settings › About says "nightly" with the commit it was built from, and its update check looks for a later nightly. To go back, install the latest release again.
 
