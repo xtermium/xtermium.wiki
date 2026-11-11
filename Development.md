@@ -77,6 +77,21 @@ cargo audit && (cd rdp && cargo audit) && npm audit
 
 The tests include an end-to-end SSH run against an in-process server: host-key prompt, password auth, shell, SFTP and a local tunnel. They also cover the importer, the RDP wire protocol and key scancodes, the SOCKS5 handshake, broadcast key encoding, and highlight rules. `npm run check` type-checks the interface, and `npm test` runs the interface's own tests, among them one that fails when a tracked file carries a home folder with a user name, a private key, a certificate or a known token format (nothing personal or secret is committed; `CONTRIBUTING.md`).
 
+## macOS signing
+
+The macOS app is signed with a Developer ID certificate and notarized by Apple when the repository has six secrets; without them (a fork, a new clone of the project) it is ad-hoc signed and every workflow still passes. `scripts/apple-env.sh` hands the secrets to the build in `release.yml`, `nightly.yml` and `build.yml`; Tauri then signs both programs, sends the app to Apple and staples the ticket on, and the workflow checks the result with `spctl` and `stapler`.
+
+| Secret | What it is |
+|---|---|
+| `APPLE_CERTIFICATE` | the Developer ID Application certificate with its private key, a `.p12` file as one line of base64 |
+| `APPLE_CERTIFICATE_PASSWORD` | the password the `.p12` was exported with |
+| `APPLE_SIGNING_IDENTITY` | the certificate's name, `Developer ID Application: <name> (<team id>)` |
+| `APPLE_API_KEY` | an App Store Connect API key's Key ID |
+| `APPLE_API_ISSUER` | that key's Issuer ID |
+| `APPLE_API_KEY_P8` | the contents of the key's `AuthKey_<Key ID>.p8` file |
+
+The certificate lasts five years and the API key until it is revoked. Only the team's Account Holder can make a Developer ID certificate.
+
 ## Security notes
 
 - **`cargo audit`:** two advisories are accepted, with the reasons in `.cargo/audit.toml` and `rdp/.cargo/audit.toml`; anything new fails it.
