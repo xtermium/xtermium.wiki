@@ -100,7 +100,8 @@ Settings › General:
 
 - Ask before closing a tab that is still connected.
 - Keep running in the tray when the window is closed, so tabs and background tasks go on.
-- Reopen the tabs that were open when xtermium closed (they start new connections).
+- Show only the tabs opened in the workspace in use (the others keep running until you switch back).
+- Reopen the tabs that were open when xtermium closed (they start new connections), each in the workspace it was opened in.
 - Show the status bar under each pane.
 - Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
 - Type a command on the start screen and press Enter to run it in a shell, and which shell (**Shell for it**; empty: Local shell's program).
