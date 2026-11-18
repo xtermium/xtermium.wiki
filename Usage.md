@@ -169,6 +169,8 @@ Sync is part of **Pro**, xtermium's one paid plan, a hosted service; checkout is
 - **A recovery passphrase comes first.** A new computer opens your data with it; devices never send each other keys.
 - **When:** at start and on "Sync now", never on its own otherwise. If only one side changed, its copy replaces the other, so deletions carry over. If both changed, nothing is merged: xtermium shows both sides and you keep one.
 - **Versions:** a path set for each system (Sessions, above) needs the nightly of 2026-11-09 or newer on every computer you sync; older versions can't read it.
+- **When Pro ends** (at the end of the period you paid for, a week after a renewal that failed, or with a refund), the sync server deletes the cloud copy. Every computer keeps its own data and keeps working; a sync then says it needs Pro. Get Pro again and the next sync uploads this computer's data afresh.
+- **Deleting your account:** request it on your account page (Manage account in the account button's menu). It is deleted 7 days later, Pro cancelled with it; until then, Cancel on the same page keeps it. Your computers keep their data.
 
 The sync server is proprietary and not in the app's repository; the app talks to it through the open API in [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md), which also has the format.
 
