@@ -10,12 +10,12 @@ Settings › Appearance:
 
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
-- **Window effect:** None, or Transparent, which comes with one **Opacity** setting (95% by default), the same for the sidebar, the bars and terminals.
+- **Window effect:** None, or Transparent, which comes with one **Opacity** setting (95% by default), the same for the sidebar, the bars and terminals. Menus, dialogs and the command palette stay solid, and a terminal in the other theme's colours (a dark scheme on the light theme, or a light one on dark) stays near solid so its text reads.
 - **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Logo link:** an `https://` (or `http://`) address; a click on the start screen's logo then opens it in your browser. Empty by default: the logo is just a picture.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
-- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on the dark theme, orange on the light theme, whatever the accent. A colour you pick is used on both, darkened on the light theme if it is pale.
+- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on both themes. On the light theme the marker is a chip in the accent with dark text. A colour you pick is used on both, darkened on the light theme if it is pale.
 
 ## Terminal colours
 
@@ -39,7 +39,7 @@ To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or 
 
 ## Backgrounds
 
-A picture or an animated shader can sit behind terminals, the sidebar and the tab bar, faded into their colour at the **Strength** you set.
+A picture or an animated shader can sit behind terminals, the sidebar and the tab bar, faded into their colour at the **Strength** you set. Each Strength slider has a reset button back to 25%, with an Undo; Reset appearance and terminal settings puts the strengths back too and keeps the pictures.
 
 - Terminals: Settings › Terminal › Background.
 - The sidebar and the tab bar: Settings › Appearance › Backgrounds.
@@ -75,8 +75,8 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | Focus the pane that way | <kbd>Alt</kbd>+arrows | <kbd>⌥⌘</kbd>+arrows |
 | Swap the pane with the one that way | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⇧⌘</kbd>+arrows |
 | Move the pane's edge | <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⌃⌘</kbd>+arrows |
-| Show or hide the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | <kbd>⇧⌘B</kbd> |
-| Collapse or expand the sidebar | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | <kbd>⇧⌘L</kbd> |
+| Show or hide the activity bar and sessions | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | <kbd>⇧⌘B</kbd> |
+| Show or hide the sessions | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | <kbd>⇧⌘L</kbd> |
 | Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>⇧⌘E</kbd> |
 | Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> | <kbd>⇧⌘A</kbd> |
 | Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Linux: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) | <kbd>⇧⌘U</kbd> |
