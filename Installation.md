@@ -80,11 +80,11 @@ The macOS app is signed with an Apple Developer ID and notarized by Apple, night
 Every file on a release has its sha256 on the release page and on [xtermium.com](https://xtermium.com/#downloads). The install scripts check it for you and refuse a file that doesn't match. By hand:
 
 ```powershell
-Get-FileHash .\xtermium_0.2.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\xtermium_0.10.0_x64-setup.exe -Algorithm SHA256
 ```
 
 ```sh
-sha256sum xtermium_0.2.0_amd64.deb
+sha256sum xtermium_0.10.0_amd64.deb
 ```
 
 ## The first start
@@ -103,7 +103,7 @@ Each release on [GitHub](https://github.com/xtermium/xtermium/releases) lists wh
 
 ## Nightly builds
 
-Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`), and through Scoop on Windows, Homebrew on macOS and the AUR on Arch Linux:
+Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`, the RPM `xtermium-nightly-1.x86_64.rpm`), and through Scoop on Windows, Homebrew on macOS and the AUR on Arch Linux:
 
 ```powershell
 scoop bucket add xtermium https://github.com/xtermium/scoop
@@ -132,7 +132,7 @@ Uninstall it like any other app (Windows' Installed apps, `apt remove xtermium`,
 
 ## Building from source
 
-You need Rust 1.91 or newer and Node.js 20 or newer with npm. On Linux, install the WebKitGTK development packages Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
+You need Rust 1.91 or newer and Node.js 20.19 or newer (22.12 or newer on 22) with npm. On Linux, install the WebKitGTK development packages Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
 
 ```sh
 git clone https://github.com/xtermium/xtermium

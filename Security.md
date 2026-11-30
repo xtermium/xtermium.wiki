@@ -11,7 +11,12 @@ Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xt
 |---|---|
 | `sessions.xtm` | sessions, folders and their tags, logins, tunnels, snippets, saved layouts, workspaces |
 | `settings.xtm` | everything in the Settings window, including the default SSH password |
-| `known.xtm` | trusted SSH host keys and RDP server keys |
+| `known.xtm` | trusted SSH host keys, RDP server keys and BMC certificates |
+| `tabs.xtm` | the tabs to reopen |
+| `sync.xtm` | where sync stands |
+| `background.xtm`, `background-sidebar.xtm`, `background-bar.xtm` | your backgrounds |
+| `automation-cert.xtm` | the MCP server's certificate for the network |
+| `restore-points/` | restore points: full backups with the saved logins, the newest 10 |
 | `lock.xtm` | the lock: its password and PIN as Argon2id hashes, the passkey's public key, when it locks |
 | `logins.xtm` | the passwords you chose to remember |
 | `recovery.key` | the data key, sealed under your recovery passphrase |
@@ -34,12 +39,12 @@ For stepping away from the computer, Settings › Security sets ways to unlock: 
 
 - **Locked,** every window shows only the lock screen while your sessions keep running.
 - **Agents and scripts wait:** the MCP server and the `xtermium` command line refuse every tool until you unlock ([[AI agents]]), and nobody in a Terminal Co-op ring can type into, copy from or paste into your shared tabs.
-- **When:** when xtermium starts, with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (<kbd>⇧⌘K</kbd>) or the lock beside Settings, and after the minutes you pick without input.
+- **When:** when xtermium starts, with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (<kbd>⇧⌘K</kbd>) or the lock in the title bar, before the field (shown once a way to unlock is set), and after the minutes you pick without input.
 - Changing the lock takes an unlock first, and wrong passwords and PINs make the next try wait.
 
 ## Server keys
 
-SSH host keys and RDP server keys are confirmed the first time you connect (trust on first use). A changed key refuses the connection instead of asking. Settings › Security lists the trusted keys: remove one after a server's key changed on purpose.
+SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key refuses the connection instead of asking. Settings › Security lists the trusted keys: remove one after a server's key changed on purpose.
 
 ## Passwords
 

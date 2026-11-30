@@ -87,7 +87,7 @@ On the network, the commands start Node-based assistants with certificate checks
 - **Terminals:** list sessions and tabs; open a saved session, a local shell or an address; run a command, read the screen, wait for text, type, press keys, click, scroll, close.
 - **Remote desktops (RDP, VNC):** take a screenshot, then click, move, drag, scroll, type and press keys at desktop pixels.
 - **Websites:** open an address; read the page and its numbered elements; click, fill fields, go back, forward or elsewhere; run a script in the page; on Windows, take a screenshot. All through the tab itself, with no browser or DevTools of their own.
-- **Sessions and folders:** rename, move, recolour and re-icon them, seeing their colours and icons first.
+- **Sessions and folders:** create, change and delete sessions; rename, move, recolour, re-icon and tag sessions and folders, seeing their colours and icons first.
 - **Tunnels:** list, start and stop them.
 - **Workspaces:** list and switch them, clone and sync them, move sessions between them.
 - **And:** list shared logins (never their passwords), open saved layouts, move tabs to their own window and back, keep restore points.

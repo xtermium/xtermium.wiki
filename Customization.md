@@ -1,6 +1,6 @@
 Everything here is in Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>), whose search finds any setting by what it says. Settings › Appearance › Reset appearance and terminal settings puts the look back as it came, the accent, the broadcast outline and the pane resize step included.
 
-A setting on Settings › Appearance or Settings › Terminal with more than two values ends its row with a reset button once it differs from its default. Its tooltip names the default, such as "Reset to 14", and a reset puts back only that setting and offers Undo.
+A setting on Settings › Appearance, Terminal or Defaults with more than two values ends its row with a reset button once it differs from its default. Its tooltip names the default, such as "Reset to 14", and a reset puts back only that setting and offers Undo.
 
 A new default reaches new installs and people who reset: every save writes all the settings, so what you already have stays.
 
@@ -11,7 +11,7 @@ Settings › Appearance:
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
 - **Window effect:** None, or Transparent, which comes with one **Opacity** setting (95% by default), the same for the sidebar, the bars and terminals. Menus, dialogs and the command palette stay solid, and a terminal in the other theme's colours (a dark scheme on the light theme, or a light one on dark) stays near solid so its text reads.
-- **Accent:** the app's highlight colour. Gold by default, a few presets, or any colour.
+- **Accent:** the app's highlight colour. Amber by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Logo link:** an `https://` (or `http://`) address; a click on the start screen's logo then opens it in your browser. Empty by default: the logo is just a picture.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
@@ -88,7 +88,7 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | Zoom the tab's text | <kbd>Ctrl</kbd>+wheel | <kbd>⌘</kbd>+wheel |
 | Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>⇧⌘K</kbd> |
 
-Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, and Switch between light and dark. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's; Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
+Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, Switch between light and dark, Getting started, and Zoom every terminal's text with the mouse wheel. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's; Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
 
 ## Language
 

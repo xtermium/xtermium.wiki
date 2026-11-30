@@ -2,7 +2,7 @@ Building xtermium from source, how the code fits together, and the checks a chan
 
 ## Requirements
 
-- Rust 1.91 or newer, and Node.js 20 or newer with npm.
+- Rust 1.91 or newer, and Node.js 20.19 or newer (22.12 or newer on 22) with npm.
 - On Linux, the WebKitGTK development packages that Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)). Windows 10 and 11 ship WebView2.
 - On Windows, long git paths: the WezTerm git dependency has paths longer than 260 characters. If `cargo fetch` fails with `path too long`, run `git config --global core.longpaths true`, or run that one fetch with a `HOME`/`USERPROFILE` whose `.gitconfig` sets it.
 
@@ -57,7 +57,7 @@ The Rust backend owns all state and connections; the interface calls it through 
 | `src/agent_mcp.rs` | an AI agent session's MCP servers and skills |
 | `src/sync.rs`, `src/coop.rs` | sync and Terminal Co-op (the API is in [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md)) |
 | `src/prompt.rs` | password and confirmation prompts from background tasks (`prompt` events) |
-| `ui/App.svelte` | window layout: title bar, sidebar, tabs and split panes, start screen, prompts |
+| `ui/App.svelte` | window layout: sidebar, activity bar, tabs and split panes, start screen, prompts (the title bar is `ui/lib/TitleBar.svelte`) |
 | `ui/lib/Terminal.svelte` | canvas renderer and input for terminal tabs |
 | `ui/lib/Rdp.svelte` | remote desktop view and input |
 | `ui/lib/` (others) | sidebar, session editor, file panel, tunnels and flow diagram, settings, about, Boxicons |
