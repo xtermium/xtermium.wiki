@@ -14,7 +14,7 @@ Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xt
 | `known.xtm` | trusted SSH host keys, RDP server keys and BMC certificates |
 | `tabs.xtm` | the tabs to reopen |
 | `sync.xtm` | where sync stands |
-| `background.xtm`, `background-sidebar.xtm`, `background-bar.xtm` | your backgrounds |
+| `background.xtm`, `background-<workspace id>.xtm` | your backgrounds: the one every workspace shows, and a workspace's own |
 | `automation-cert.xtm` | the MCP server's certificate for the network |
 | `restore-points/` | restore points: full backups with the saved logins, the newest 10 |
 | `lock.xtm` | the lock: its password and PIN as Argon2id hashes, the passkey's public key, when it locks |
@@ -44,7 +44,7 @@ For stepping away from the computer, Settings › Security sets ways to unlock: 
 
 ## Server keys
 
-SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key refuses the connection instead of asking. Settings › Security lists the trusted keys: remove one after a server's key changed on purpose.
+SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key is asked about: the dialog says it differs from the one you trusted before, which may be an attack (a man-in-the-middle) or a reinstalled server, shows both fingerprints (**Trusted before** and **Presented now**) and asks "Trust the new key and forget the old one?". <kbd>Enter</kbd> or **Trust** replaces the old key; <kbd>Esc</kbd> or **Reject** refuses the connection and the old key stays. Compare the fingerprints before you trust. Settings › Security lists the trusted keys and removes them.
 
 ## Passwords
 

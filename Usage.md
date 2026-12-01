@@ -126,7 +126,7 @@ Browser sessions open in your default browser, or in a tab: Settings › General
 - The login is filled in once; a refused password shows the form again for you to sign in by hand, and the console still opens afterwards.
 - The paste button in the tab's bar types your clipboard into the console as key presses (US layout), paced so the BMC drops none. Automation's `type` and `key` tools and broadcast go the same way.
 - A BMC that hands over a Java console (a `.jnlp` file) can't be shown; the tab says what to change on the BMC.
-- The BMC's self-signed certificate is trusted on first use, like an SSH host key, and a changed one is refused (Settings › Security lists them).
+- The BMC's self-signed certificate is trusted on first use, like an SSH host key, and a changed one is asked about with both fingerprints (Settings › Security lists them).
 
 ## Files
 
@@ -154,7 +154,7 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 
 - **Encrypted on disk:** everything in your data folder, under a key in your OS keychain. Set a **recovery passphrase** in Settings › Security, or a lost keychain entry means lost data.
 - **Lock:** Settings › Security sets a password, a PIN, a passkey or Windows Hello. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> locks it now; it can also lock at start and after the minutes you pick. Sessions keep running behind the lock screen.
-- **Trust on first use:** you confirm an SSH or RDP server's key the first time (<kbd>Enter</kbd> trusts it, <kbd>Esc</kbd> rejects it; compare the fingerprint first). A changed key is refused; after a server's key changed on purpose, remove the old one under Settings › Security.
+- **Trust on first use:** you confirm an SSH or RDP server's key the first time (<kbd>Enter</kbd> trusts it, <kbd>Esc</kbd> rejects it; compare the fingerprint first). A changed key is asked about too, with the old and the new fingerprint side by side (<kbd>Enter</kbd> trusts the new one and forgets the old, <kbd>Esc</kbd> refuses); Settings › Security lists and removes trusted keys.
 - **Passwords:** "Remember" at a prompt keeps a password on this computer only; Settings › Saved logins lists, changes and forgets them.
 - **SSH keys:** Settings › SSH keys lists the key pairs in `~/.ssh` with their public keys to copy, and makes new ones.
 - **Restore points:** Settings › Import and export keeps full copies of everything on this computer: one a day, one before each restore, and any you take. The newest 10 stay.
@@ -165,7 +165,7 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 
 Sync is part of **Pro**, xtermium's one paid plan, a hosted service; checkout isn’t open yet ([pricing](https://xtermium.com/#pricing)). Until it is, a passphrase-protected `.xtermium` export moves sessions by hand. Sync keeps your sessions, folders and workspaces, shared logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
 
-- **Only when you tick them** (Settings › Account and sync): your settings, backgrounds, and the passwords you chose to remember ("Saved logins and passwords").
+- **Only when you tick them** (Settings › Account and sync): your settings, the background every workspace shows, and the passwords you chose to remember ("Saved logins and passwords").
 - **End to end:** it uploads the same encrypted files your data folder holds. The server can't read sessions, hosts, users or tags.
 - **Signing in** happens in your browser, with Google, GitHub or Discord, by approving a code xtermium shows; xtermium never sees those credentials. Settings › Account and sync signs in and out.
 - **A recovery passphrase comes first.** A new computer opens your data with it; devices never send each other keys.

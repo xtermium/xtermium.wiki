@@ -39,12 +39,16 @@ To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or 
 
 ## Backgrounds
 
-A picture or an animated shader can sit behind terminals, the sidebar and the tab bar, faded into their colour at the **Strength** you set. Each Strength slider has a reset button back to 25%, with an Undo; Reset appearance and terminal settings puts the strengths back too and keeps the pictures.
+A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. It shows through them at the **Strength** you set. Set it in Settings › Appearance › Background. The Strength slider has a reset button back to 25%, with an Undo; Reset appearance and terminal settings puts the strength back too and keeps the picture.
 
-- Terminals: Settings › Terminal › Background.
-- The sidebar and the tab bar: Settings › Appearance › Backgrounds.
+- **Show it in:** **Every workspace** is the background all your workspaces show. **This workspace** gives the workspace you're in its own background, shown instead of that one while you're in it. **Remove** on it goes back to the background of every workspace. Deleting a workspace deletes its own background.
+- **Behind the window:** choose **File…**, or paste a link and **Use link**. **Remove** takes it away.
+- **Fit:** how a picture sits: fill, stretch, fit, tile or centre. Shaders always fill.
+- **Strength:** from 5% to 95%, in steps of 5.
 
-Choose **File…**, or paste a link and **Use link**. Pictures can be PNG, JPEG, GIF, WebP or SVG, and fill, stretch, fit, tile or sit centred (**Fit**). Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`.
+Pictures can be PNG, JPEG, GIF, WebP or SVG. Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`.
+
+A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. Before, the terminals, the sidebar and the tab bar each had a background. The sidebar's and the tab bar's are gone, and the terminals' became the window's.
 
 ## Highlight rules
 
