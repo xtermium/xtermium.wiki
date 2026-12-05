@@ -84,13 +84,27 @@ On the network, the commands start Node-based assistants with certificate checks
 
 ### What the tools do
 
-- **Terminals:** list sessions and tabs; open a saved session, a local shell or an address; run a command, read the screen, wait for text, type, press keys, click, scroll, close.
+- **Terminals:** list sessions and tabs; open a saved session, a local shell or an address; run a command (in one tab, or in several at once), read the screen, wait for text, type, press keys, click, scroll, bring a tab to the front, connect it again, close.
+- **Files:** on an SSH tab's host, over SFTP on the tab's own connection: list a folder, upload a file, download one. Transfers show in the tab's file panel.
 - **Remote desktops (RDP, VNC):** take a screenshot, then click, move, drag, scroll, type and press keys at desktop pixels.
 - **Websites:** open an address; read the page and its numbered elements; click, fill fields, go back, forward or elsewhere; run a script in the page; on Windows, take a screenshot. All through the tab itself, with no browser or DevTools of their own.
 - **Sessions and folders:** create, change and delete sessions; rename, move, recolour, re-icon and tag sessions and folders, seeing their colours and icons first.
-- **Tunnels:** list, start and stop them.
+- **Tunnels:** list, create, change, start, stop and delete them.
+- **Snippets:** list, save and delete them.
 - **Workspaces:** list and switch them, clone and sync them, move sessions between them.
 - **And:** list shared logins (never their passwords), open saved layouts, move tabs to their own window and back, keep restore points.
+
+### Keeping answers small
+
+An assistant pays for every word a tool sends back, so the tools send little and let it ask for less:
+
+- `read`, `run` and `wait_for` take `lines` (how many, at most) and `grep` (a regular expression: only the lines that match come back).
+- `run` without a wait answers with `row`, and `read` takes it as `from`: only what was printed since that row comes back, not the screen again. `read` answers with a `row` of its own for the next time.
+- `run` takes `tabs`, a list of tab ids, in place of `tab`: the command runs in all of them at once and each answers in `results`.
+- `sessions` leaves out empty fields and takes `folder` and `query` to list only the sessions that match.
+- `files` lists 200 entries at most unless `limit` says otherwise, and says how many there are.
+- A terminal's text comes back as it is, after a line of JSON with the rest, and every answer is sent once.
+- Read-only tools (the lists, `read`, `wait_for`, `web_read`, `files`) are marked as such, so an assistant that asks before each tool can let them through; `close` and the three deletes are marked as destructive.
 
 **Never seen:** passwords and AI agent tabs. **While xtermium is locked** (Settings › Security), every tool answers that it's locked; the MCP handshake still works, so assistants keep the server and carry on after you unlock.
 
@@ -131,10 +145,10 @@ $ xtermium run 2 "echo marker-42" --until marker-42
 }
 ```
 
-`xtermium read 2 --lines 20` returns the last lines on screen as `text`, with the terminal's size and the cursor. Other commands you'll use:
+`xtermium read 2 --lines 20` returns the last lines on screen as `text`, with the terminal's size, the cursor and a `row`. `--grep <regex>` keeps only the lines that match, on `read` and `run`; `read --from <row>` returns only what was printed since that row (a `row` from an earlier `run` or `read`). Other commands you'll use:
 
 ```
-xtermium sessions                      saved sessions
+xtermium sessions                      saved sessions (--folder, --query: only the ones that match)
 xtermium tabs                          open tabs, with their ids
 xtermium open <session>                open a saved session (name or folder/name)
 xtermium open --address <address>      connect without a saved session: user@host, rdp://host, …
@@ -142,6 +156,12 @@ xtermium open --url <address>          open a website tab
 xtermium key <tab> <keys>              press keys: ctrl+c, Enter, "up up Enter", alt+F4, meta
 xtermium screenshot <tab> --out a.png  a remote desktop (or, on Windows, a website) as a PNG
 xtermium web-read <tab>                a website tab's address, title, text and elements
+xtermium files <tab> [path]            a folder on an SSH tab's host (the home folder without a path)
+xtermium upload <tab> <file> [remote]  copy a file to the host: a path, a folder ending in /, or home
+xtermium download <tab> <remote> [to]  copy a file from the host (default: this folder)
+xtermium focus <tab>                   bring a tab to the front
+xtermium reconnect <tab>               connect a tab again; prints its new id
+xtermium snippets                      saved snippets
 xtermium tunnel start|stop <name>      start or stop a tunnel
 xtermium restore-point                 keep a restore point of everything now
 ```

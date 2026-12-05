@@ -83,6 +83,7 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | Show or hide the sessions | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | <kbd>⇧⌘L</kbd> |
 | Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>⇧⌘E</kbd> |
 | Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> | <kbd>⇧⌘A</kbd> |
+| Switch to the last workspace | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> | none |
 | Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Linux: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) | <kbd>⇧⌘U</kbd> |
 | Snippets | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⇧⌘S</kbd> |
 | Terminal Co-op | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | <kbd>⇧⌘G</kbd> |
