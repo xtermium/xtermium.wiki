@@ -1,4 +1,4 @@
-xtermium is a terminal with a session manager, for Windows, Linux and macOS. SSH, SFTP, RDP, VNC, telnet, serial, WinRM, websites, BMC consoles and tunnels open as tabs in one window, and everything it stores is encrypted on disk. Every feature is free except two that need **Pro**, a hosted service: sync and Terminal Co-op.
+xtermium is a terminal and session manager for humans and agents, on Windows, Linux and macOS. SSH, SFTP, RDP, VNC, telnet, serial, WinRM, websites, BMC consoles and tunnels open as tabs in one window, and everything it stores is encrypted on disk. Every feature is free except two that need **Pro**, a hosted service: sync and Terminal Co-op.
 
 | Guide | What it covers |
 |---|---|
