@@ -94,9 +94,10 @@ The certificate lasts five years and the API key until it is revoked. Only the t
 
 ## Security notes
 
-- **`cargo audit`:** two advisories are accepted, with the reasons in `.cargo/audit.toml` and `rdp/.cargo/audit.toml`; anything new fails it.
+- **`cargo audit`:** these advisories are accepted, with the reasons in `.cargo/audit.toml` and `rdp/.cargo/audit.toml`; anything new fails it.
   - `rsa` "Marvin" timing attack (RUSTSEC-2023-0071): no fix exists, and exposure is low (one signature per login).
   - `lru` unsoundness (RUSTSEC-2026-0253, app only): not reachable here, because the only cache's keys can't panic on drop.
+  - `heapless` 0.7 soundness bugs (RUSTSEC-2026-0574 to 0582, RDP helper only): they arrive through IronRDP's smart-card emulation (sspi → winscard → iso7816), which the helper never runs, since it signs in with a password. IronRDP 0.12 is the newest and pins them.
 - Unmaintained or unsound deep dependencies (`adler`, `paste`, `proc-macro-error`, and `glib`, which Tauri uses on Linux) show as warnings only.
 - The interface runs under a strict content security policy (`tauri.conf.json`), and its only permissions beyond xtermium's own commands are listed in `capabilities/default.json`.
 - What users' data looks like on disk, and how it's encrypted: [[Security]]. Reporting a vulnerability: [SECURITY.md](https://github.com/xtermium/xtermium/blob/main/.github/SECURITY.md).

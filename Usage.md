@@ -66,7 +66,7 @@ A login can also carry an **SSH gateway** (host, port, user, and a password or k
 | <kbd>Shift</kbd>+<kbd>PgUp</kbd> / <kbd>Shift</kbd>+<kbd>PgDn</kbd>, mouse wheel | Scroll back |
 | <kbd>Shift</kbd> + drag | Select, even when the program uses the mouse |
 | <kbd>Ctrl</kbd> + click a link (<kbd>⌘</kbd>-click) | Open it in your browser: web addresses in the text, and links programs print with OSC 8 |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> (<kbd>⌘F</kbd>) | Find in the scrollback: <kbd>Enter</kbd> for older matches, <kbd>Shift</kbd>+<kbd>Enter</kbd> for newer, <kbd>Esc</kbd> closes |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> (<kbd>⌘F</kbd>), or the search button first among the tab bar's tools | Find in the scrollback: <kbd>Enter</kbd> for older matches, <kbd>Shift</kbd>+<kbd>Enter</kbd> for newer, <kbd>Esc</kbd> closes. The button is greyed out when the focused tab isn't a terminal |
 | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | This tab's font bigger, smaller, back to normal |
 | <kbd>Ctrl</kbd>+wheel (<kbd>⌘</kbd>+wheel) | This tab's font bigger or smaller |
 | <kbd>R</kbd> after a session ends | Reconnect in the same terminal; the earlier output stays above |
@@ -156,7 +156,7 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 - **Lock:** Settings › Security sets a password, a PIN, a passkey or Windows Hello. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> locks it now; it can also lock at start and after the minutes you pick. Sessions keep running behind the lock screen.
 - **Trust on first use:** you confirm an SSH or RDP server's key the first time (<kbd>Enter</kbd> trusts it, <kbd>Esc</kbd> rejects it; compare the fingerprint first). A changed key is asked about too, with the old and the new fingerprint side by side (<kbd>Enter</kbd> trusts the new one and forgets the old, <kbd>Esc</kbd> refuses); Settings › Security lists and removes trusted keys.
 - **Passwords:** "Remember" at a prompt keeps a password on this computer only; Settings › Saved logins lists, changes and forgets them.
-- **SSH keys:** Settings › SSH keys lists the key pairs in `~/.ssh` with their public keys to copy, and makes new ones.
+- **SSH keys:** Settings › SSH keys lists the key pairs in your keys folder (`~/.ssh` unless you name another there) with their public keys to copy, marks weak and post-quantum ones, and makes new ones, post-quantum by default.
 - **Restore points:** Settings › Import and export keeps full copies of everything on this computer: one a day, one before each restore, and any you take. The newest 10 stay.
 
 [[Security]] has the detail: what's stored where, how it's encrypted, the lock and restore points.
@@ -165,7 +165,7 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 
 Sync is part of **Pro**, xtermium's one paid plan, a hosted service; checkout isn’t open yet ([pricing](https://xtermium.com/#pricing)). Until it is, a passphrase-protected `.xtermium` export moves sessions by hand. Sync keeps your sessions, folders and workspaces, shared logins, tunnels, snippets, layouts and trusted host keys the same on every computer you sign in on.
 
-- **Only when you tick them** (Settings › Account and sync): your settings, the background every workspace shows, and the passwords you chose to remember ("Saved logins and passwords").
+- **Only when you tick them** (Settings › Account and sync): your settings, the background every workspace shows, the passwords you chose to remember ("Saved logins and passwords"), and your SSH key pairs ("SSH keys"). Synced SSH keys are only ever added: a computer that already has a key by that name keeps its own, and deleting a key on one computer doesn't delete it on the others. Settings › SSH keys has a sync button and shows when the last sync was.
 - **End to end:** it uploads the same encrypted files your data folder holds. The server can't read sessions, hosts, users or tags.
 - **Signing in** happens in your browser, with Google, GitHub or Discord, by approving a code xtermium shows; xtermium never sees those credentials. Settings › Account and sync signs in and out.
 - **A recovery passphrase comes first.** A new computer opens your data with it; devices never send each other keys.

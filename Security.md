@@ -54,7 +54,13 @@ SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the 
 
 ## SSH keys
 
-Settings › SSH keys lists the key pairs in `~/.ssh`, with their public keys to copy, and makes new ones: Ed25519 by default, ECDSA P-256 or RSA 4096, with a passphrase if you like.
+Settings › SSH keys lists the key pairs in your keys folder, with their public keys to copy, and makes new ones, with a passphrase if you like.
+
+- **Keys folder:** `~/.ssh` unless you name another folder at the top of the page. The list, new keys, sync, and SSH sessions without a key of their own all use it. It's a setting of this computer and doesn't sync.
+- **New keys** are ML-DSA-44 + Ed25519 by default: a post-quantum hybrid. Few SSH servers accept these yet; where one is refused, a session falls back to your other keys or the password, so make an Ed25519 key too for those servers. Ed25519, ECDSA P-256 and RSA 4096 are in the list as well. Sessions without a key of their own try `id_mldsa44_ed25519` first, then `id_ed25519`, `id_ecdsa` and `id_rsa`.
+- **Badges:** a green **Post-quantum** on ML-DSA hybrid keys, an amber **Weak** on RSA keys under 3072 bits (still accepted, below current guidance for keys used past 2030), a red **Crackable** on DSA keys and RSA keys under 2048 bits (breakable today, refused by current OpenSSH: replace them). Other keys show none.
+- **Sync** (Pro, off by default: tick "SSH keys" in Settings › Account and sync) carries your key pairs end to end encrypted, as the files are: a key with a passphrase stays protected by it too. A computer only adds the keys it lacks: one it already has by that name is kept, even if it differs, and nothing is deleted.
+- xtermium offers post-quantum key exchange first (mlkem768x25519), so a server that supports it (OpenSSH 9.9 and newer) protects the connection against later decryption, whatever kind of key you log in with.
 
 ## Restore points and backups
 
