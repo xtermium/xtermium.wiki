@@ -77,6 +77,19 @@ cargo audit && (cd rdp && cargo audit) && npm audit
 
 The tests include an end-to-end SSH run against an in-process server: host-key prompt, password auth, shell, SFTP and a local tunnel. They also cover the importer, the RDP wire protocol and key scancodes, the SOCKS5 handshake, broadcast key encoding, and highlight rules. `npm run check` type-checks the interface, and `npm test` runs the interface's own tests, among them one that fails when a tracked file carries a home folder with a user name, a private key, a certificate or a known token format (nothing personal or secret is committed; `CONTRIBUTING.md`).
 
+## Workflows
+
+Nothing builds on a pull request or a commit. `nightly.yml` builds `main` each night it has changed, `release.yml` publishes a version when a merge raises it, and `build.yml` builds by hand. `lint.yml` is the one check that runs on a push, and only when the push changes a file under `.github/workflows`: it runs [actionlint](https://github.com/rhysd/actionlint) on the workflow files, because a workflow GitHub can't read starts nothing.
+
+To run the whole pipeline by hand, with `gh` signed in to an account that may start workflows in the xtermium repositories:
+
+```sh
+sh scripts/pipeline.sh            # a nightly of main now, then the Scoop, Homebrew and AUR updates
+sh scripts/pipeline.sh packages   # only the package updates, winget and Chocolatey included
+```
+
+Without it, each package manager's repository picks up a new build at its own hourly check.
+
 ## macOS signing
 
 The macOS app is signed with a Developer ID certificate and notarized by Apple when the repository has six secrets; without them (a fork, a new clone of the project) it is ad-hoc signed and every workflow still passes. `scripts/apple-env.sh` hands the secrets to the build in `release.yml`, `nightly.yml` and `build.yml`; Tauri then signs both programs, sends the app to Apple and staples the ticket on, and the workflow checks the result with `spctl` and `stapler`.
