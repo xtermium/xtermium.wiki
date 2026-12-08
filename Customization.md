@@ -10,6 +10,7 @@ Settings › Appearance:
 
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
+- **Sidebar text size:** the size of the session and folder names in the sidebar alone, 10 to 20 pixels (13 by default); the rows grow with it.
 - **Window effect:** None, or Transparent, which comes with one **Opacity** setting (95% by default), the same for the sidebar, the bars and terminals. Menus, dialogs and the command palette stay solid, and a terminal in the other theme's colours (a dark scheme on the light theme, or a light one on dark) stays near solid so its text reads.
 - **Accent:** the app's highlight colour. Amber by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
@@ -71,6 +72,7 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | New session | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | <kbd>⌘N</kbd> |
 | Open a local shell | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | <kbd>⌘T</kbd> |
 | Close tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> | <kbd>⌘W</kbd> |
+| Reopen closed tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | <kbd>⇧⌘T</kbd> |
 | Reconnect tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | <kbd>⇧⌘R</kbd> |
 | Duplicate tab | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>⇧⌘D</kbd> |
 | Next tab / Previous tab | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | <kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd> |
@@ -84,6 +86,7 @@ Settings › Shortcuts lists every action. Click one, then press the new keys; <
 | Show or hide the file panel | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | <kbd>⇧⌘E</kbd> |
 | Turn broadcast on or off | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> | <kbd>⇧⌘A</kbd> |
 | Switch to the last workspace | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> | none |
+| Previous workspace / Next workspace | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>PageUp</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>PageDown</kbd> | <kbd>⇧⌘PageUp</kbd> / <kbd>⇧⌘PageDown</kbd> |
 | Tunnels | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Linux: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) | <kbd>⇧⌘U</kbd> |
 | Snippets | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⇧⌘S</kbd> |
 | Terminal Co-op | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | <kbd>⇧⌘G</kbd> |
