@@ -38,7 +38,7 @@ Set one in Settings › Security. On a new computer, after a reinstall, or if th
 For stepping away from the computer, Settings › Security sets ways to unlock: a password, a PIN, a passkey (a security key or the computer's own) and Windows Hello (face, fingerprint or Windows' PIN).
 
 - **Locked,** every window shows only the lock screen while your sessions keep running.
-- **Agents and scripts wait:** the MCP server and the `xtermium` command line refuse every tool until you unlock ([[AI agents]]), and nobody in a Terminal Co-op ring can type into, copy from or paste into your shared tabs.
+- **Agents and scripts wait:** the MCP server and the `xtermium` command line refuse every tool until you unlock ([[AI agents]]), nobody in a Terminal Co-op ring can type into, copy from or paste into your shared tabs, and a computer you let your other computers reach ([[Usage#your-own-computers]]) can't be reached.
 - **When:** when xtermium starts, with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (<kbd>⇧⌘K</kbd>) or the lock in the title bar, before the field (shown once a way to unlock is set), and after the minutes you pick without input.
 - Changing the lock takes an unlock first, and wrong passwords and PINs make the next try wait.
 
