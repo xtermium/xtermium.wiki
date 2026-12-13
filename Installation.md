@@ -25,6 +25,14 @@ scoop install xtermium/xtermium
 
 Scoop keeps your data in its `persist` folder, so updates and reinstalls keep it. `scoop uninstall --purge xtermium` deletes it.
 
+**With Chocolatey**, in a terminal run as administrator:
+
+```powershell
+choco install xtermium
+```
+
+The [package](https://community.chocolatey.org/packages/xtermium) downloads the release's `.msi` from GitHub, checks its sha256 and installs it for every user. `choco upgrade xtermium` brings the next release, once Chocolatey has approved it. There is no nightly on Chocolatey: use Scoop for that.
+
 **By hand:** the [latest release](https://github.com/xtermium/xtermium/releases/latest) has three Windows files.
 
 | File | What it is |
