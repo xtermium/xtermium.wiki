@@ -2,7 +2,7 @@ Building xtermium from source, how the code fits together, and the checks a chan
 
 ## Requirements
 
-- Rust 1.91 or newer, and Node.js 20.19 or newer (22.12 or newer on 22) with npm.
+- Rust 1.94 or newer, and Node.js 20.19 or newer (22.12 or newer on 22) with npm.
 - On Linux, the WebKitGTK development packages that Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)). Windows 10 and 11 ship WebView2.
 - On Windows, long git paths: the WezTerm git dependency has paths longer than 260 characters. If `cargo fetch` fails with `path too long`, run `git config --global core.longpaths true`, or run that one fetch with a `HOME`/`USERPROFILE` whose `.gitconfig` sets it.
 

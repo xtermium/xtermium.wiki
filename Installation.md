@@ -132,7 +132,7 @@ Uninstall it like any other app (Windows' Installed apps, `apt remove xtermium`,
 
 ## Building from source
 
-You need Rust 1.91 or newer and Node.js 20.19 or newer (22.12 or newer on 22) with npm. On Linux, install the WebKitGTK development packages Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
+You need Rust 1.94 or newer and Node.js 20.19 or newer (22.12 or newer on 22) with npm. On Linux, install the WebKitGTK development packages Tauri needs (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
 
 ```sh
 git clone https://github.com/xtermium/xtermium
