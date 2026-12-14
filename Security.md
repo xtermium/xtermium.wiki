@@ -14,6 +14,7 @@ Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xt
 | `known.xtm` | trusted SSH host keys, RDP server keys and BMC certificates |
 | `tabs.xtm` | the tabs to reopen |
 | `sync.xtm` | where sync stands |
+| `agent-log.xtm` | what assistants and scripts did, the newest 2,000 entries; on this computer only, in no export, backup or sync |
 | `background.xtm`, `background-<workspace id>.xtm` | your backgrounds: the one every workspace shows, and a workspace's own |
 | `automation-cert.xtm` | the MCP server's certificate for the network |
 | `restore-points/` | restore points: full backups with the saved logins, the newest 10 |
@@ -42,9 +43,37 @@ For stepping away from the computer, Settings › Security sets ways to unlock: 
 - **When:** when xtermium starts, with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (<kbd>⇧⌘K</kbd>) or the lock in the title bar, before the field (shown once a way to unlock is set), and after the minutes you pick without input.
 - Changing the lock takes an unlock first, and wrong passwords and PINs make the next try wait.
 
+## Rules for AI assistants and scripts
+
+Settings › MCP and each session's editor say whether assistants may act on a host, must ask first, or may only read ([[AI agents#what-assistants-may-do]]). Every tool call goes through one check, after the lock.
+
+Know what it doesn't do:
+
+- **It governs xtermium's tools, not your computer.** An assistant with a terminal of its own, or with a local shell it opened in xtermium, can run `ssh` itself. Leave the default on Ask first, or set Read only, if it shouldn't open local shells.
+- **Hosts are compared as they're written.** xtermium doesn't look names up, so `db1.example` and its IP address are two hosts to it, and so is another port. With the default on Ask first or Read only, an address you have no session for starts from that.
+- **Allow means allow.** A command you allow can do anything your login can.
+- **Going round by remote control:** an assistant allowed to drive a remote desktop or a website drives what's on it.
+
 ## Server keys
 
 SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key is asked about: the dialog says it differs from the one you trusted before, which may be an attack (a man-in-the-middle) or a reinstalled server, shows both fingerprints (**Trusted before** and **Presented now**) and asks "Trust the new key and forget the old one?". <kbd>Enter</kbd> or **Trust** replaces the old key; <kbd>Esc</kbd> or **Reject** refuses the connection and the old key stays. Compare the fingerprints before you trust. Settings › Security lists the trusted keys and removes them.
+
+### SSH servers' certificates
+
+A server can prove itself with a certificate instead of a key you have to check. xtermium asks for one only where you said whom to trust.
+
+Add the authority in **Settings › Security › Certificate authorities for SSH servers**: its public key (or a whole `@cert-authority` line from a known_hosts file) and the hosts it may vouch for, such as `*.example.com, !old.example.com`.
+
+A server is then trusted without a question only if its certificate:
+
+- is signed by an authority you added for that host,
+- is valid today,
+- is a server's certificate, and
+- names the host you connect to. One that names no host is not accepted.
+
+Otherwise you get the usual question about the server's key, with what is wrong with the certificate. A server whose key you trusted before and that now shows another key is still asked about, even with a good certificate.
+
+Limits: ports aren't part of the patterns, and OpenSSH's revocation lists (KRL) aren't read. Remove the authority to stop trusting it. Authorities are kept in `known.xtm`, encrypted, and travel with account sync and backups as trusted keys do.
 
 ## Passwords
 

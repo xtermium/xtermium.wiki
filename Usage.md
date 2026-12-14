@@ -48,6 +48,39 @@ A login can also carry an **SSH gateway** (host, port, user, and a password or k
 - **Local shell and serial ports:** in tabs like any other session, through ConPTY on Windows and a pty elsewhere. A saved local shell has a Program and a Working folder (the folder it starts in; empty is your home folder), each with one value for every system or one per system.
 - **WinRM** (PowerShell remoting): the local PowerShell (7 if it's installed) enters a session on a Windows host, as your Windows login or as a user. The user's password comes from the session's shared login, else a remembered one (Settings › Saved logins), else xtermium asks and can remember it; a password the host refuses is forgotten. It reaches PowerShell in an environment variable that PowerShell removes at once, never on the command line.
 
+### SSH certificates
+
+If a key has a certificate, put it beside the key: `id_ed25519-cert.pub` next to `id_ed25519`, where `ssh-keygen -s` writes it. xtermium offers the certificate first, then the key by itself. Certificates held by your SSH agent (OpenSSH or Pageant) are offered too.
+
+**Settings › SSH keys** shows a key's certificate: its key id, the logins it is for, its dates, the fingerprint of the authority that signed it, and a badge when it can't be used (expired, not valid yet, a server's certificate, for another key).
+
+A certificate that can't be used is skipped, and the password question says why. When a server refuses a valid one, the question says whom the certificate is for.
+
+Limits:
+
+- A certificate has to be beside its key. When you import `~/.ssh/config`, a `CertificateFile` kept anywhere else is not imported.
+- Account sync doesn't carry certificates. Copy them yourself, or get a new one on each computer.
+
+### Security keys for SSH (FIDO2)
+
+Keys on a security key (`ed25519-sk` and `ecdsa-sk`, made with `ssh-keygen -t ed25519-sk`) work in two ways:
+
+| System | From the key file (`id_ed25519_sk`) | Through your SSH agent |
+|---|---|---|
+| Windows 10 1903 and newer | yes, Windows asks for the touch and the PIN | yes |
+| Linux, macOS | no: add the key with `ssh-add` | yes |
+
+xtermium says "Touch your security key" while it waits, for up to 60 seconds. If you cancel or don't touch it, xtermium tells you and goes on to the password. A tab or a tunnel that reconnects by itself asks once for each lost connection, not over and over.
+
+Limits:
+
+- On Windows, xtermium needs a window on screen to ask. Hidden in the tray, it says so instead.
+- Windows may leave its own dialog open after the 60 seconds. Close it there; xtermium asks for nothing else until you do.
+- xtermium doesn't make security keys' key files. Use `ssh-keygen -t ed25519-sk`.
+- macOS's own `ssh-agent` may not support security keys. Homebrew's OpenSSH does.
+
+SFTP, tunnels, jump hosts and gateways log in the same way.
+
 ## Tabs and panes
 
 - Click a tab to show it in the focused pane; middle-click it, press its ×, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it.
@@ -104,7 +137,7 @@ Right-click an SSH, local shell or AI agent tab › Open the folder in VS Code. 
   - **Limits:** text up to 16 MB and pictures up to 60 MB (a 4K screenshot passes, an 8K one doesn't); paths inside a copied folder up to 259 characters. A read the desktop doesn't answer within 60 seconds fails, and the paste stops with an error.
   - <kbd>Shift</kbd>+<kbd>Insert</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> still types your clipboard's text into the desktop as key presses, for a login screen or a server that shares no clipboard.
 - **Windows shortcuts go to the desktop (RDP):** while an RDP desktop has the keyboard, <kbd>Win</kbd> and its chords (<kbd>Win</kbd>+<kbd>E</kbd>, <kbd>Win</kbd>+<kbd>R</kbd>, <kbd>Win</kbd>+<kbd>Tab</kbd>, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>), <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Alt</kbd>+<kbd>Esc</kbd>, <kbd>Alt</kbd>+<kbd>Space</kbd>, <kbd>Alt</kbd>+<kbd>F4</kbd> and <kbd>Ctrl</kbd>+<kbd>Esc</kbd> act on the desktop, not on this computer. Click anywhere else in xtermium (the sidebar, another pane, Settings) and they are this computer's again. On Windows, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> and <kbd>Win</kbd>+<kbd>L</kbd> always stay this computer's. On Linux this works on X11 and Wayland: your desktop may ask once whether to allow it (GNOME does, and <kbd>Super</kbd>+<kbd>Esc</kbd> there takes the shortcuts back). On macOS, <kbd>⌘</kbd> is the desktop's Windows key, and <kbd>⌘</kbd>+<kbd>Tab</kbd>, <kbd>⌘</kbd>+<kbd>Space</kbd> and Mission Control's shortcuts go to the desktop too (built for the Mac but not tried on one yet: [tell us](https://github.com/xtermium/xtermium/issues) how it goes). To keep them all here, untick Settings › Defaults › Remote desktop › "The Windows key and system shortcuts … go to the remote desktop".
-- **Picture and pointer (RDP):** the picture comes over RDP's graphics pipeline where the server has it, in full colour and with far less data; there is no H.264. The desktop's own pointer becomes your pointer over the picture, so it moves without delay. A window that draws slower than the desktop changes skips to the latest picture instead of falling behind.
+- **Picture and pointer (RDP):** the picture comes over RDP's graphics pipeline where the server has it, in full colour and with far less data. H.264 video is used when the server sends it and this computer can decode it: Windows and macOS have a decoder built in, Linux needs the library `libopenh264` (Debian and Ubuntu: `libopenh264-8`, `-7` or `-6`; Fedora and Arch: `openh264`), which the `.deb` and `.rpm` recommend. Without it the desktop looks the same, and video takes more data. GNOME sends H.264 only when the remote computer's graphics card can encode it. The desktop's own pointer becomes your pointer over the picture, so it moves without delay. Where the server doesn't send H.264, every core of your computer helps decode the picture; Settings › Defaults, **Processor threads**, sets fewer (0 is all of them; for this device only). A window that draws slower than the desktop changes skips to the latest picture instead of falling behind.
 - The file panel opens an RDP host's shared folders (SMB) once the desktop is connected, with the desktop's login, or asks which account (Settings › Defaults, or per session). A session can turn its shared folders off: its settings › Advanced.
 - **VNC** (vnc-rs) speaks ZRLE, TRLE, CopyRect and Raw, and takes a VNC password, remembered if you like (Settings › Saved logins). The desktop follows the pane's size where the server allows it.
 - VNC isn't encrypted, and every connection says so over the desktop, unless it goes through an SSH gateway or a tunnel's local port.

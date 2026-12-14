@@ -54,7 +54,7 @@ Agent tabs are invisible to automation: one agent can't read or type into anothe
 
 Settings › MCP › **Let AI assistants and scripts control xtermium** starts an MCP server for assistants you run yourself, outside xtermium.
 
-> **Anything that has the token can open your sessions, type into your terminals and start tunnels, as you.** Keep it like a password. Web pages are always refused.
+> **Anything that has the token can open your sessions, type into your terminals and start tunnels, as you, where the rules below let it.** Keep it like a password. Web pages are always refused.
 
 - **Listen on:** This computer only (`http://127.0.0.1:8721/mcp`), or The network (`0.0.0.0`) for assistants on other machines. On the network it speaks HTTPS with a self-signed certificate, whose SHA-256 fingerprint the page shows.
 - **Port:** 8721 unless you change it.
@@ -94,6 +94,45 @@ On the network, the commands start Node-based assistants with certificate checks
 - **Workspaces:** list and switch them, clone and sync them, move sessions between them.
 - **And:** list shared logins (never their passwords), open saved layouts, move tabs to their own window and back, keep restore points.
 
+### What assistants may do
+
+Each saved session has a rule for assistants and scripts: in its editor, **AI assistants** (shown while the MCP server is on).
+
+| Rule | What happens |
+|---|---|
+| **Default** | what Settings › MCP says under "What assistants and scripts may do" |
+| **Read only** | they can read the tab and list files. Anything that acts is refused |
+| **Ask first** | anything that acts waits until you allow it |
+| **Allow** | they act without asking |
+
+The default starts as **Ask first**: reading goes through, anything that acts waits for your yes. For scripts or assistants that must run unattended, set **Allow** on the sessions they use, or as the default in Settings › MCP. It also holds for local shells, typed addresses, websites without a saved session, and xtermium's own data (snippets, folders, workspaces).
+
+- **Reading** is always let through: `sessions`, `folders`, `logins`, `workspaces`, `restore_points`, `tabs`, `layouts`, `read`, `wait_for`, `web_read`, `files`, `snippets`, `tunnels`, and `screenshot` (saving one over a file that's there already acts). Every other tool acts, `open` too: it logs in.
+- **A rule holds for the host and port**, not only for the session. A typed address, another session, another workspace's session, a tunnel or a website tab that reaches the same place gets the strictest rule any of your sessions has for it.
+- **Only you set rules.** No tool changes one or shows one. Editing, moving or deleting a session is acting on it. A session pointed at another host starts from the default there.
+- **A change holds from the next call**, in open tabs too.
+- **Saved snippets:** changing one is asked about as soon as any session has a stricter rule, because you may run the snippet there.
+
+#### When it asks
+
+The main window shows who asks, where, and all of what it would do. Characters that don't show, or that turn text around, are written out, like `\u{202e}`. A line break that would press Enter shows as ⏎.
+
+- **Allow once** lets this one call through.
+- **Allow for this tab until it closes** lets that tab's calls through without asking. Connecting the tab again, or going to another website in it, asks again.
+- **Deny**, <kbd>Esc</kbd>, or no answer in 2 minutes: the assistant is told no, and not to try again.
+
+The question takes no key in its first second, or while you are still typing. Locking xtermium takes it back, and so does the assistant hanging up. If xtermium isn't in front, its taskbar button asks for attention, and you get a notification if those are on (Settings › General).
+
+The name in the question is what the assistant calls itself. xtermium can't check it.
+
+Some assistants stop waiting sooner than 2 minutes. For Codex, add `tool_timeout_sec = 780` under `[mcp_servers.xtermium]` in its `config.toml`. Codex started from an xtermium AI agent session has that already.
+
+### What they did
+
+Settings › Agent activity lists every use of the MCP server and the command line, newest first: when, who, which tool, where, the command or path, and how it ended (done, failed, refused by a rule, denied by you, not answered, cancelled, refused while locked). Calls alike are one entry with a count. Filter it by any word, clear it, or turn it off there.
+
+Commands are written down as they were sent. Of typed text, keys, page scripts and filled-in fields only the length is kept, and of web addresses not the part after the `?`.
+
 ### Keeping answers small
 
 An assistant pays for every word a tool sends back, so the tools send little and let it ask for less:
@@ -106,11 +145,11 @@ An assistant pays for every word a tool sends back, so the tools send little and
 - A terminal's text comes back as it is, after a line of JSON with the rest, and every answer is sent once.
 - Read-only tools (the lists, `read`, `wait_for`, `web_read`, `files`) are marked as such, so an assistant that asks before each tool can let them through; `close` and the three deletes are marked as destructive.
 
-**Never seen:** passwords and AI agent tabs. **While xtermium is locked** (Settings › Security), every tool answers that it's locked; the MCP handshake still works, so assistants keep the server and carry on after you unlock.
+**Never seen:** passwords, AI agent tabs, the rules for assistants and the record of what they did. **While xtermium is locked** (Settings › Security), every tool answers that it's locked; the MCP handshake still works, so assistants keep the server and carry on after you unlock.
 
 ## The command line
 
-The `xtermium` program is also a client for the running app, for scripts: the same tools, with JSON output. Turn on Settings › MCP first. `xtermium help` lists every command.
+The `xtermium` program is also a client for the running app, for scripts: the same tools, with JSON output. Turn on Settings › MCP first. Anything that acts asks you first unless you set **Allow** ([What assistants may do](#what-assistants-may-do)), so set it for scripts that run unattended. `xtermium help` lists every command.
 
 A script opens a shell, runs a command, waits for its output, and closes the tab:
 
