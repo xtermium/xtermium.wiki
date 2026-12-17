@@ -85,7 +85,9 @@ On the network, the commands start Node-based assistants with certificate checks
 ### What the tools do
 
 - **Terminals:** list sessions and tabs; open a saved session, a local shell or an address; run a command (in one tab, or in several at once), read the screen, wait for text, type, press keys, click, scroll, bring a tab to the front, connect it again, close.
-- **Files:** on an SSH tab's host, over SFTP on the tab's own connection: list a folder, upload a file, download one. Transfers show in the tab's file panel.
+- **Files:** on an SSH tab's host, over SFTP on the tab's own connection: list a folder, upload a file, download one, read and write a text file, make a folder, rename or move something, delete a file or an empty folder. Transfers show in the tab's file panel.
+- **For the person at the screen:** name or colour a tab, move it to another window or a new one, show tabs side by side (single, columns, rows, grid or tiles), and say something in xtermium's window.
+- **Every window:** the tools reach the tabs of every xtermium window; `tabs` says which window each is in when there are several, and `open` can open in a given one.
 - **Remote desktops (RDP, VNC):** take a screenshot, then click, move, drag, scroll, type and press keys at desktop pixels.
 - **Websites:** open an address; read the page and its numbered elements; click, fill fields, go back, forward or elsewhere; run a script in the page; on Windows, take a screenshot. All through the tab itself, with no browser or DevTools of their own.
 - **Sessions and folders:** create, change and delete sessions; rename, move, recolour, re-icon and tag sessions and folders, seeing their colours and icons first.
@@ -100,12 +102,12 @@ Each saved session has a rule for assistants and scripts: in its editor, **AI as
 
 | Rule | What happens |
 |---|---|
-| **Default** | what Settings › MCP says under "What assistants and scripts may do" |
+| **Default** | what Settings › Permissions says under "What assistants and scripts may do" |
 | **Read only** | they can read the tab and list files. Anything that acts is refused |
 | **Ask first** | anything that acts waits until you allow it |
 | **Allow** | they act without asking |
 
-The default starts as **Ask first**: reading goes through, anything that acts waits for your yes. For scripts or assistants that must run unattended, set **Allow** on the sessions they use, or as the default in Settings › MCP. It also holds for local shells, typed addresses, websites without a saved session, and xtermium's own data (snippets, folders, workspaces).
+The default starts as **Ask first**: reading goes through, anything that acts waits for your yes. For scripts or assistants that must run unattended, set **Allow** on the sessions they use, or as the default in Settings › Permissions. It also holds for local shells, typed addresses, websites without a saved session, and xtermium's own data (snippets, folders, workspaces).
 
 - **Reading** is always let through: `sessions`, `folders`, `logins`, `workspaces`, `restore_points`, `tabs`, `layouts`, `read`, `wait_for`, `web_read`, `files`, `snippets`, `tunnels`, and `screenshot` (saving one over a file that's there already acts). Every other tool acts, `open` too: it logs in.
 - **A rule holds for the host and port**, not only for the session. A typed address, another session, another workspace's session, a tunnel or a website tab that reaches the same place gets the strictest rule any of your sessions has for it.
@@ -117,8 +119,15 @@ The default starts as **Ask first**: reading goes through, anything that acts wa
 
 The main window shows who asks, where, and all of what it would do. Characters that don't show, or that turn text around, are written out, like `\u{202e}`. A line break that would press Enter shows as ⏎.
 
-- **Allow once** lets this one call through.
-- **Allow for this tab until it closes** lets that tab's calls through without asking. Connecting the tab again, or going to another website in it, asks again.
+Pick how long a yes lasts, then **Allow**:
+
+- **This time** lets this one call through.
+- **Until this tab closes** lets that tab's calls through without asking. Connecting the tab again, or going to another website in it, asks again.
+- **Always, for exactly this** won't ask again for that tool doing exactly that there (the same command on the same host, say).
+- **Always, for "…" there, whatever it is** won't ask again for that tool there, whatever it does.
+
+An Always holds for whichever assistant asks next, on this computer only. Settings › Permissions lists each one, with **Ask again** to take it back (or **Ask again for all of them**); a session set to **Read only** still stops them.
+
 - **Deny**, <kbd>Esc</kbd>, or no answer in 2 minutes: the assistant is told no, and not to try again.
 
 The question takes no key in its first second, or while you are still typing. Locking xtermium takes it back, and so does the assistant hanging up. If xtermium isn't in front, its taskbar button asks for attention, and you get a notification if those are on (Settings › General).
@@ -126,6 +135,10 @@ The question takes no key in its first second, or while you are still typing. Lo
 The name in the question is what the assistant calls itself. xtermium can't check it.
 
 Some assistants stop waiting sooner than 2 minutes. For Codex, add `tool_timeout_sec = 780` under `[mcp_servers.xtermium]` in its `config.toml`. Codex started from an xtermium AI agent session has that already.
+
+### Seeing what they do
+
+While an assistant or a script acts in a tab, you see it there: a hand where it points, clicks and scrolls, what it types as it types it, and a mark on the tab. They go a moment after it's done, in every window.
 
 ### What they did
 

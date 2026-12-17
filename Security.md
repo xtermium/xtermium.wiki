@@ -45,7 +45,7 @@ For stepping away from the computer, Settings › Security sets ways to unlock: 
 
 ## Rules for AI assistants and scripts
 
-Settings › MCP and each session's editor say whether assistants may act on a host, must ask first, or may only read ([[AI agents#what-assistants-may-do]]). Every tool call goes through one check, after the lock.
+Settings › Permissions and each session's editor say whether assistants may act on a host, must ask first, or may only read ([[AI agents#what-assistants-may-do]]). Every tool call goes through one check, after the lock.
 
 Know what it doesn't do:
 

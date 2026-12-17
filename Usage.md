@@ -85,7 +85,9 @@ SFTP, tunnels, jump hosts and gateways log in the same way.
 
 ## Tabs and panes
 
-- Click a tab to show it in the focused pane; middle-click it, press its ×, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it.
+- Click a tab to show it in the focused pane; middle-click it, press its ×, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close it. The tab beside it takes its place.
+- **Several windows:** **New window** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>, <kbd>⇧⌘N</kbd> on macOS, the command palette, or the tray) opens another window with tabs of its own. Your sessions, settings and the workspace in use are the same in every window. Closing a window moves its tabs to another one, so nothing in it ends; a tab's right-click menu moves it to another window too.
+- **Pin a tab:** right-click it › **Pin in its pane**. It keeps its place in every layout, side by side, stacked, grid or tiles, and keeps the focus there; other tabs fill the other panes. One tab at a time; **Unpin from its pane** lets it go.
 - **The tab you're typing into** is the lit one: a raised tile with a line under it in the accent colour, the colour of the ring round the focused pane. Tabs that no pane shows are dimmed, their icons too.
 - **A tab closed by mistake comes back.** A closed tab leaves the tab bar but keeps running out of sight for 15 seconds: its connection, its programs and what it showed. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (<kbd>⇧⌘T</kbd> on macOS) reopens the one closed last, press it again for the one before; the **Reopen** button on the note at the bottom does the same, and **Tasks** in the tab bar lists every closed tab with the seconds it has left (click one to bring it back, its × to end it now). After that the tab ends for good. Settings › General › Tabs sets the time, 0 to 120 seconds; 0 ends a closed tab at once. Tabs that end by themselves (the shell exits), tabs in a window of their own and tabs a ring shares with you close at once. <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> move between tabs.
 - **More tabs than fit:** the strip scrolls sideways (the wheel scrolls it), and an end with tabs past it fades out under an arrow. Click the arrow to move the strip that way; it stops once with the tab you're on still in view, and the next click goes on past it. **All tabs**, the chevron at the start of the tab bar's tools, lists every tab; click one to show it.
@@ -258,6 +260,7 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 - A tunnel whose connection drops connects again by itself while its local port stays open, waiting 1, 2, 4… up to 30 seconds between tries. Keepalives notice a quiet mobile link within a minute.
 - A 16 MB window per channel keeps gigabit links full, even far away.
 - Tunnels can start when xtermium opens, and can go through their login's SSH gateway.
+- Stopping a tunnel also ends the connections open through it.
 - New tunnels listen on `127.0.0.1`; imported ones keep the address from the file, which is often `0.0.0.0`, reachable from your network: check them.
 
 ## Security and backups

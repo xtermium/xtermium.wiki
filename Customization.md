@@ -15,6 +15,11 @@ Settings › Appearance:
 - **Accent:** the app's highlight colour. Amber by default, a few presets, or any colour.
 - **App icon:** any picture (PNG, JPEG, WebP, GIF, SVG or ICO) in place of the xtermium mark, fitted into a square. It shows on the title bar, the start screen, the window, the taskbar and the tray at once; **Use the xtermium mark** goes back. Shortcuts, the Start menu, the program's file and the macOS Dock keep the mark.
 - **Logo link:** an `https://` (or `http://`) address; a click on the start screen's logo then opens it in your browser. Empty by default: the logo is just a picture.
+- **Corner radius:** how round the corners of the sidebar, the panes, the bars and the dialogs are, 0 to 21 pixels (8 by default); smaller ones inside follow it.
+- **Spacing:** the room between the sidebar, the panes and the bars, 0 to 21 pixels (8 by default). At 0 they merge: neighbours share one line, and **Make the corners square too** sets the corner radius to 0 for crisp edges.
+- **Sidebars:** **Show the activity bar and your sessions** (on by default). Off, the window is all tabs; the shortcuts and the command palette still open everything.
+- **Scroll bars:** **Show scroll bars, in terminals too** (on by default). Off, lists and terminals still scroll by wheel, touchpad and keys.
+- **Motion:** **Less motion: things change without gliding or fading**. Menus, dialogs, panels and tabs then appear and move at once; the system's reduce-motion setting does the same.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
 - **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on both themes. On the light theme the marker is a chip in the accent with dark text. A colour you pick is used on both, darkened on the light theme if it is pale.
 
@@ -40,14 +45,14 @@ To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or 
 
 ## Backgrounds
 
-A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. It shows through them at the **Strength** you set. Set it in Settings › Appearance › Background. The Strength slider has a reset button back to 25%, with an Undo; Reset appearance and terminal settings puts the strength back too and keeps the picture.
+A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. Set it in Settings › Appearance › Background, where a sample terminal above shows how it looks behind text.
 
-- **Show it in:** **Every workspace** is the background all your workspaces show. **This workspace** gives the workspace you're in its own background, shown instead of that one while you're in it. **Remove** on it goes back to the background of every workspace. Deleting a workspace deletes its own background.
-- **Behind the window:** choose **File…**, or paste a link and **Use link**. **Remove** takes it away.
-- **Fit:** how a picture sits: fill, stretch, fit, tile or centre. Shaders always fill.
-- **Strength:** from 5% to 95%, in steps of 5.
+- **Nothing, Built-in shaders, or Your own file.** The built-in shaders are Universe, Vortex, Swarm, Golden triangle, Goo, Contours, Aura, Wind, Golden rings, Honeycomb, Star nest, Golden spiral and Liquid metal: a tile each, which runs while you point at it. Click tiles to turn them on and off; several on together blend, the brightest at each pixel (the darkest on the light theme), so text reads as well over many as over one.
+- **Your own file:** choose **File…**, or paste a link and **Use link**. Pictures can be PNG, JPEG, GIF, WebP or SVG, and **Fit** says how one sits: fill, stretch, fit, tile or centre. Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`; they always fill.
+- **Visibility:** the four bars in the sample's corner: Faint, Low, Mid or High (10, 25, 50 or 80%; Low by default). Reset appearance and terminal settings puts it back and keeps the background.
+- **Whose:** **Every workspace** is the background all your workspaces show; **This workspace** gives the one you're in its own, shown instead while you're in it. Deleting a workspace deletes its own background. Taking a background away has an Undo.
 
-Pictures can be PNG, JPEG, GIF, WebP or SVG. Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`.
+**Sound:** **Move with what this computer plays** (off by default) lets the shaders react to the music or anything else playing: **Speed** (faster on the beat), **Zoom** (nearer on the beat), **Glow** (brighter on the beat) and **Loudness** (faster when it's loud), each Low, Mid or High, and each turned off and on by its picture. xtermium listens only while a shader is on screen, and never while the window is minimised or hidden; nothing it hears is kept or sent anywhere. How strong the effects are syncs with your settings; listening stays each computer's own choice.
 
 A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. Before, the terminals, the sidebar and the tab bar each had a background. The sidebar's and the tab bar's are gone, and the terminals' became the window's.
 
@@ -111,6 +116,7 @@ Settings › General:
 - Show only the tabs opened in the workspace in use (the others keep running until you switch back).
 - Reopen the tabs that were open when xtermium closed (they start new connections), each in the workspace it was opened in.
 - Show the status bar under each pane.
+- **Open a new window when xtermium is started again while it runs** (off: starting it again shows the window that's there).
 - Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
 - Type a command on the start screen and press Enter to run it in a shell, and which shell (**Shell for it**; empty: Local shell's program).
 - Run above the normal process priority (may need administrator rights; turning it off takes a restart).

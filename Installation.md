@@ -55,6 +55,29 @@ curl -fsSL https://xtermium.com/install.sh | XTERMIUM_PACKAGE=appimage sh
 
 `XTERMIUM_PACKAGE` takes `deb`, `rpm` or `appimage`. The builds are for x64 and need glibc 2.35 or newer: they are built on Ubuntu 22.04. The files are on the [latest release](https://github.com/xtermium/xtermium/releases/latest) too: the `.deb` for Debian and Ubuntu, the `.rpm` for Fedora, RHEL and openSUSE, and the `.AppImage` for any distribution, with no install.
 
+**From our repository**, on Debian, Ubuntu, Fedora, RHEL and openSUSE, so the system's own updates bring each new version:
+
+```sh
+# Debian, Ubuntu
+sudo curl -fsSLo /usr/share/keyrings/xtermium.asc https://packages.xtermium.com/xtermium.asc
+sudo curl -fsSLo /etc/apt/sources.list.d/xtermium.sources https://packages.xtermium.com/xtermium.sources
+sudo apt update && sudo apt install xtermium
+```
+
+```sh
+# Fedora, RHEL
+sudo curl -fsSLo /etc/yum.repos.d/xtermium.repo https://packages.xtermium.com/xtermium.repo
+sudo dnf install xtermium
+```
+
+```sh
+# openSUSE
+sudo zypper addrepo https://packages.xtermium.com/xtermium.repo
+sudo zypper install xtermium
+```
+
+The repository and every package in it are signed with the key `xtermium.asc`, fingerprint `FFF7 7619 E13F CF89 CE73  D163 A4D5 033C 183A 8F39`. It follows each release and nightly build within the hour and keeps the last three versions of each, so `sudo apt install xtermium=<version>` or `sudo dnf install xtermium-<version>` can go back. The same packages as on GitHub, for x64; a `.deb` or `.rpm` installed from GitHub or by `install.sh` adds no repository.
+
 **On Arch Linux, from the AUR:**
 
 ```sh
@@ -105,13 +128,19 @@ Then see [[Usage]].
 
 ## Updates
 
-xtermium never updates itself. Settings › About shows the version, the build number and the kind of build, checks GitHub for a newer release (quietly at start, unless you turn off "Tell me when a new version is out") and opens the download for your system. Install it the way you installed the first one, or run `scoop update xtermium`. Your data stays where it is.
+Settings › About shows the version, the build number and the kind of build, and checks GitHub for a newer release (quietly at start, unless you turn off "Tell me when a new version is out"). What it offers depends on how xtermium got there:
+
+- **Installed by xtermium's own installer** (the Windows setup or MSI), the macOS app, or the AppImage: **Update now** downloads the new version, with its progress, then **Restart to update** installs it and starts it again. Only a download signed by xtermium runs, and only one announced as that very version, so nothing older is put over a newer one. Restarting ends the open sessions; what you saved stays.
+- **Kept by a package manager** (Scoop, Chocolatey, Homebrew, the AUR, or our apt, dnf or zypper repository): it shows that manager's command to run instead, such as `scoop update xtermium` or `sudo dnf upgrade xtermium`, with a Copy button, so the manager stays in step.
+- **Anything else** (the portable zip, a `.deb` or `.rpm` installed by hand, the app run from its disk image): **Get it** opens the download for your system. Install it the way you installed the first one.
+
+Your data stays where it is.
 
 Each release on [GitHub](https://github.com/xtermium/xtermium/releases) lists what changed since the one before. Versions follow semantic versioning.
 
 ## Nightly builds
 
-Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`, the RPM `xtermium-nightly-1.x86_64.rpm`), and through Scoop on Windows, Homebrew on macOS and the AUR on Arch Linux:
+Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`, the RPM `xtermium-nightly-1.x86_64.rpm`), and through Scoop on Windows, Homebrew on macOS, our repository on Debian, Ubuntu, Fedora and openSUSE, and the AUR on Arch Linux:
 
 ```powershell
 scoop bucket add xtermium https://github.com/xtermium/scoop
@@ -124,6 +153,11 @@ scoop update xtermium-nightly     # the latest night's build
 brew tap xtermium/tap && brew trust xtermium/tap
 brew uninstall --cask xtermium    # the release, if it is installed: your data stays
 brew install --cask xtermium@nightly
+```
+
+```sh
+sudo apt install xtermium-nightly # or: sudo dnf install xtermium-nightly, sudo zypper install xtermium-nightly
+                                  # replaces xtermium, if it is installed: your data stays
 ```
 
 ```sh
