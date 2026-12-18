@@ -6,7 +6,7 @@ A new default reaches new installs and people who reset: every save writes all t
 
 ## Look
 
-Settings › Appearance:
+Settings › Appearance opens with a small picture of the window over your background (the title bar, the sidebar and the start screen with its logo), which follows the settings below it as you change them:
 
 - **Theme:** System, Dark or Light. The command palette's "Switch between light and dark" flips it.
 - **Interface scale:** everything bigger or smaller.
@@ -25,9 +25,9 @@ Settings › Appearance:
 
 ## Terminal colours
 
-Settings › Appearance › Terminal colours. Ten schemes come built in: xtermium Dark, xtermium Light, Dracula, Solarized Dark, Solarized Light, Gruvbox Dark, Nord, One Dark, Tokyo Night and Catppuccin Mocha, plus **Auto**, which follows the theme.
+Settings › Terminal › Colours, under a sample terminal that shows the colours, the font, its size, the line height, the pane padding, the cursor and your highlight rules as you change them. Three families come built in, each with a dark and a light scheme: **xtermium** (Dark, Light), **Solarized** (Dark, Light) and **Catppuccin** (Mocha, Latte). **Dark**, **Light** or **Follows theme** says which of a family's two is used; out of the box it is xtermium, Dark.
 
-More: **Browse terminal.sexy** searches its catalogue, or **Import** takes a link to a scheme's JSON, or the JSON pasted in: a terminal.sexy export or a Windows Terminal scheme. Imported schemes can be removed again.
+To add your own, click **+** and paste its JSON, or a link to it: terminal.sexy's "JSON Scheme" export (a `name`, an `author`, 16 colours in `color`, a `foreground` and a `background`) or a Windows Terminal scheme. A scheme without a name is called "My colours". Your own can be removed again. Earlier builds had ten built-in schemes and a terminal.sexy catalogue to browse; Dracula, Gruvbox Dark, Nord, One Dark and Tokyo Night are gone (a terminal that used one shows xtermium Dark), and so is the catalogue. Schemes you imported stay.
 
 ## Font and cursor
 
@@ -45,16 +45,17 @@ To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or 
 
 ## Backgrounds
 
-A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. Set it in Settings › Appearance › Background, where a sample terminal above shows how it looks behind text.
+A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. Set it in Settings › Appearance › Background; the picture of the window at the top of the page shows how it looks behind the panels.
 
-- **Nothing, Built-in shaders, or Your own file.** The built-in shaders are Universe, Vortex, Swarm, Golden triangle, Goo, Contours, Aura, Wind, Golden rings, Honeycomb, Star nest, Golden spiral and Liquid metal: a tile each, which runs while you point at it. Click tiles to turn them on and off; several on together blend, the brightest at each pixel (the darkest on the light theme), so text reads as well over many as over one.
+- **Nothing, Built-in shaders, or Your own file.** The built-in shaders are Trace (oscilloscope signals), Dots (a board of lamps), Rain (falling glyphs), Isolines (a map's height lines), Scanlines (a picture tube) and Horizon (a ruled plain), all black and white: a tile each, which runs while you point at it. Click tiles to turn them on and off; several on together blend, the brightest at each pixel (the darkest on the light theme), so text reads as well over many as over one.
 - **Your own file:** choose **File…**, or paste a link and **Use link**. Pictures can be PNG, JPEG, GIF, WebP or SVG, and **Fit** says how one sits: fill, stretch, fit, tile or centre. Shaders are GLSL: a Shadertoy shader (its `mainImage`) works as it is, or one with its own `main()`; they always fill.
-- **Visibility:** the four bars in the sample's corner: Faint, Low, Mid or High (10, 25, 50 or 80%; Low by default). Reset appearance and terminal settings puts it back and keeps the background.
+- **Colour** (shaders only): **None** leaves a shader as it is, **Accent** shows it through the interface's accent colour and follows it when you change that, **Custom** through any colour you pick. On the dark theme the shader's light takes the colour, on the light theme its ink. It is kept with the background, so a workspace's own has its own colour.
+- **Visibility:** the slider in the sample's corner, 5 to 95% (25% by default). Reset appearance and terminal settings puts it back and keeps the background.
 - **Whose:** **Every workspace** is the background all your workspaces show; **This workspace** gives the one you're in its own, shown instead while you're in it. Deleting a workspace deletes its own background. Taking a background away has an Undo.
 
-**Sound:** **Move with what this computer plays** (off by default) lets the shaders react to the music or anything else playing: **Speed** (faster on the beat), **Zoom** (nearer on the beat), **Glow** (brighter on the beat) and **Loudness** (faster when it's loud), each Low, Mid or High, and each turned off and on by its picture. xtermium listens only while a shader is on screen, and never while the window is minimised or hidden; nothing it hears is kept or sent anywhere. How strong the effects are syncs with your settings; listening stays each computer's own choice.
+**Sound:** **Move with what this computer plays** (off by default) lets the shaders react to the music or anything else playing: **Speed** (faster on a hit), **Zoom** (nearer on a hit), **Glow** (brighter on a hit) and **Loudness** (faster when it's loud), each Low, Mid or High, and each turned off and on by its picture. A hit is anything sudden, a drum, a knock or a voice, and moves the shader the moment it sounds; earlier builds followed a song's beat, which took some seconds to find and left sounds without one unanswered. **Sensitivity** (0.25× to 4×) says how small a sound still counts: higher and hats and quiet notes move it too, lower and only the hardest hits. xtermium listens only while a shader is on screen, and never while the window is minimised or hidden; nothing it hears is kept or sent anywhere. How strong the effects are syncs with your settings; listening stays each computer's own choice.
 
-A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. Before, the terminals, the sidebar and the tab bar each had a background. The sidebar's and the tab bar's are gone, and the terminals' became the window's.
+A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. Before, the terminals, the sidebar and the tab bar each had a background. The sidebar's and the tab bar's are gone, and the terminals' became the window's. The thirteen shaders of earlier builds (Universe to Liquid metal) were replaced by these six; one picked alone goes on showing from the copy kept with the background, as a shader of your own.
 
 ## Highlight rules
 
