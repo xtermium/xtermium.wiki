@@ -128,7 +128,7 @@ Then see [[Usage]].
 
 ## Updates
 
-Settings › About shows the version, the build number and the kind of build, and checks GitHub for a newer release (quietly at start, unless you turn off "Tell me when a new version is out"). What it offers depends on how xtermium got there:
+Settings › About shows the version, the build number and the kind of build, and checks GitHub for a newer release with **Check for updates** (and quietly at start, unless you turn off "Tell me when a new version is out"). Under it are links to the **Changelog** (the nightly's notes on a nightly build, every release's otherwise), the **Documentation**, **Report a problem**, the **Status** page and the **Website**, then Privacy, Terms and the third-party notices. What it offers when a new version is out depends on how xtermium got there:
 
 - **Installed by xtermium's own installer** (the Windows setup or MSI), the macOS app, or the AppImage: **Update now** downloads the new version, with its progress, then **Restart to update** installs it and starts it again. Only a download signed by xtermium runs, and only one announced as that very version, so nothing older is put over a newer one. Restarting ends the open sessions; what you saved stays.
 - **Kept by a package manager** (Scoop, Chocolatey, Homebrew, the AUR, or our apt, dnf or zypper repository): it shows that manager's command to run instead, such as `scoop update xtermium` or `sudo dnf upgrade xtermium`, with a Copy button, so the manager stays in step.
