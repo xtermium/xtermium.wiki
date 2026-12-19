@@ -21,7 +21,7 @@ Settings › Appearance opens with a small picture of the window over your backg
 - **Scroll bars:** **Show scroll bars, in terminals too** (on by default). Off, lists and terminals still scroll by wheel, touchpad and keys.
 - **Motion:** **Less motion: things change without gliding or fading**. Menus, dialogs, panels and tabs then appear and move at once; the system's reduce-motion setting does the same.
 - **Focused pane:** the ring around the pane you type in glides to the next pane (Animated) or jumps (Static).
-- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on both themes. On the light theme the marker is a chip in the accent with dark text. A colour you pick is used on both, darkened on the light theme if it is pale.
+- **Broadcast outline:** the style and colour drawn around every terminal that gets your keys while broadcast is on. By default it is Static and matches the status bar's broadcast marker: the accent on both themes. On the light theme the marker is a chip in the accent with dark text. The colours offered are the default (the accent), red, green, cyan, blue and violet, or any colour from the picker; a colour you pick is used on both themes, darkened on the light theme if it is pale.
 
 ## Terminal colours
 
