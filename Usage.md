@@ -169,6 +169,14 @@ Right-click an SSH, local shell or AI agent tab › Open the folder in VS Code. 
   - **A desktop that goes away** (the network, the server restarting) is connected to again by itself, up to five times, with the password that worked. While a server has answered but shows nothing yet (a shared desktop may first ask the person sitting at it), the tab says "waiting for the desktop…".
   - **Encrypt with TLS** (in the session's editor): the connection is encrypted and the server is known by its certificate (VeNCrypt's X509 ways: no sign-in, the VNC password, or a shared login's user and password). The first time you're shown the certificate's SHA-256 to trust, as for a BMC, and asked again with both fingerprints if it changes; Settings › Security › Trusted server keys lists them and forgets one. The server must offer it (TigerVNC: `-SecurityTypes X509Vnc` with a certificate). TLS without a certificate (anonymous, which GNOME's built-in VNC offers) isn't spoken. A refused certificate or sign-in ends the tab; it isn't tried again.
   - **JPEG for slow links** (in the session's editor): photos and video come as JPEG (Tight, quality 8 of 9), a little soft until the picture rests. Leave it off on a fast network: text is sharper and takes fewer bytes without it.
+  - **Limits (VNC):**
+    - **Signing in:** no sign-in, the VNC password, a Mac's account, or TLS with a certificate (above). Not spoken: TLS without a certificate (GNOME's built-in VNC offers only that, so it can't be connected to), RealVNC's own encryption (RA2), UltraVNC's Windows logon and SASL.
+    - **A GNOME desktop** is reached over RDP, or over VNC with TigerVNC's `w0vncserver`. That server asks the person at the screen to allow every new connection (the tab says "waiting for the desktop…" meanwhile), and stops when sharing is stopped there.
+    - **The picture:** ZRLE, Tight (with JPEG if the session asks), TRLE, CopyRect and Raw. Not Hextile, RRE, Zlib or H.264, which some old servers and BMCs only have: those fall back to Raw. A desktop up to 8192 × 8192 pixels.
+    - **Clipboard:** text only, and only unaccented Latin text (ASCII) crosses; no pictures or files, and files can't be dropped on a VNC desktop.
+    - **Keys and mouse:** the mouse's forward button isn't sent (back is), and Caps, Num and Scroll Lock don't follow this computer's. No sound, and the desktop's bell is ignored.
+    - **Reconnecting** is tried five times, 2 to 10 seconds apart, then the tab ends.
+    - **View only** drops what an assistant types or clicks there too, without telling it.
 - Without TLS, VNC isn't encrypted, and every connection says so over the desktop, unless it goes through an SSH gateway or a tunnel's local port.
 
 ## Websites and BMC consoles
