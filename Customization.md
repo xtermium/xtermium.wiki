@@ -68,7 +68,7 @@ Settings › Terminal › Highlight rules colours words and addresses in termina
 
 ## Shortcuts
 
-Settings › Shortcuts lists every action. Click one, then press the new keys; <kbd>Backspace</kbd> removes it, <kbd>Esc</kbd> keeps it as it was. **Reset all shortcuts** goes back to these:
+Settings › Shortcuts lists every action, with a search field (an action's name or its keys) and **All / Changed / Unchanged** on top. Click one, then press the new keys; <kbd>Backspace</kbd> removes it, <kbd>Esc</kbd> keeps it as it was. **Reset all shortcuts** goes back to these:
 
 | Action | Windows and Linux | macOS |
 |---|---|---|
