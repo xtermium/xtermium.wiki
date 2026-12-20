@@ -14,7 +14,7 @@ It downloads the latest release from GitHub, checks it against the sha256 GitHub
 $env:XTERMIUM_PACKAGE = 'msi'
 ```
 
-Read [install.ps1](https://xtermium.com/install.ps1) before you run it, if you like: it is short.
+Read [install.ps1](https://xtermium.com/install.ps1) first. It is short.
 
 **With Scoop:**
 
@@ -47,7 +47,7 @@ The [package](https://community.chocolatey.org/packages/xtermium) downloads the 
 curl -fsSL https://xtermium.com/install.sh | sh
 ```
 
-It picks the package your system installs: the `.deb` where `apt` is, the `.rpm` where `dnf`, `yum` or `zypper` is, and otherwise the AppImage, as `~/.local/bin/xtermium`. Every download is checked against its sha256 before anything is installed; read [install.sh](https://xtermium.com/install.sh) first, if you like. To pick one yourself:
+It picks the package your system installs: the `.deb` where `apt` is, the `.rpm` where `dnf`, `yum` or `zypper` is, and otherwise the AppImage, as `~/.local/bin/xtermium`. Every download is checked against its sha256 before anything is installed. Read [install.sh](https://xtermium.com/install.sh) first. To pick one yourself:
 
 ```sh
 curl -fsSL https://xtermium.com/install.sh | XTERMIUM_PACKAGE=appimage sh
@@ -76,7 +76,7 @@ sudo zypper addrepo https://packages.xtermium.com/xtermium.repo
 sudo zypper install xtermium
 ```
 
-The repository and every package in it are signed with the key `xtermium.asc`, fingerprint `FFF7 7619 E13F CF89 CE73  D163 A4D5 033C 183A 8F39`. It follows each release and nightly build within the hour and keeps the last three versions of each, so `sudo apt install xtermium=<version>` or `sudo dnf install xtermium-<version>` can go back. The same packages as on GitHub, for x64; a `.deb` or `.rpm` installed from GitHub or by `install.sh` adds no repository.
+The repository and every package in it are signed with the key `xtermium.asc`, fingerprint `FFF7 7619 E13F CF89 CE73  D163 A4D5 033C 183A 8F39`. It follows each release and nightly build within the hour and keeps the last three versions of each, so `sudo apt install xtermium=<version>` or `sudo dnf install xtermium-<version>` can go back. These are the same x64 packages as on GitHub. A `.deb` or `.rpm` installed from GitHub or by `install.sh` adds no repository.
 
 **On Arch Linux, from the AUR:**
 
@@ -104,18 +104,18 @@ brew install --cask xtermium
 
 `brew trust` is Homebrew's own step for a tap that isn't one of its own: it refuses to load a cask from one until you say you trust it. The cask puts the universal app into Applications and the `xtermium` command line on your PATH, and follows each release within the hour (`brew upgrade`). Your data stays in `~/.xtermium` through upgrades and `brew uninstall`; `brew uninstall --zap` deletes it.
 
-The macOS app is signed with an Apple Developer ID and notarized by Apple, nightly builds included, so it opens like any other Mac app: at most, macOS asks once whether to open an app downloaded from the internet. The macOS build is new and hasn't been tried on a Mac yet: if something doesn't work, [open an issue](https://github.com/xtermium/xtermium/issues).
+The macOS app is signed with an Apple Developer ID and notarized by Apple, nightly builds included, so it opens like any other Mac app: at most, macOS asks once whether to open an app downloaded from the internet. Found a problem on a Mac? [Open an issue](https://github.com/xtermium/xtermium/issues).
 
 ## Checking a download
 
 Every file on a release has its sha256 on the release page and on [xtermium.com](https://xtermium.com/#downloads). The install scripts check it for you and refuse a file that doesn't match. By hand:
 
 ```powershell
-Get-FileHash .\xtermium_0.10.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\xtermium_<version>_x64-setup.exe -Algorithm SHA256
 ```
 
 ```sh
-sha256sum xtermium_0.10.0_amd64.deb
+sha256sum xtermium_<version>_amd64.deb
 ```
 
 ## The first start

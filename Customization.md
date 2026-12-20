@@ -2,7 +2,7 @@ Everything here is in Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>), whose search find
 
 A setting on Settings › Appearance, Terminal or Defaults with more than two values ends its row with a reset button once it differs from its default. Its tooltip names the default, such as "Reset to 14", and a reset puts back only that setting and offers Undo.
 
-A new default reaches new installs and people who reset: every save writes all the settings, so what you already have stays.
+A changed default applies to new installs and after a reset. Your saved choices stay.
 
 ## Look
 
@@ -27,7 +27,7 @@ Settings › Appearance opens with a small picture of the window over your backg
 
 Settings › Terminal › Colours, under a sample terminal that shows the colours, the font, its size, the line height, the pane padding, the cursor and your highlight rules as you change them. Three families come built in, each with a dark and a light scheme: **xtermium** (Dark, Light), **Solarized** (Dark, Light) and **Catppuccin** (Mocha, Latte). **Dark**, **Light** or **Follows theme** says which of a family's two is used; out of the box it is xtermium, Dark.
 
-To add your own, click **+** and paste its JSON, or a link to it: terminal.sexy's "JSON Scheme" export (a `name`, an `author`, 16 colours in `color`, a `foreground` and a `background`) or a Windows Terminal scheme. A scheme without a name is called "My colours". Your own can be removed again. Earlier builds had ten built-in schemes and a terminal.sexy catalogue to browse; Dracula, Gruvbox Dark, Nord, One Dark and Tokyo Night are gone (a terminal that used one shows xtermium Dark), and so is the catalogue. Schemes you imported stay.
+To add your own, click **+** and paste its JSON, or a link to it: terminal.sexy's "JSON Scheme" export (a `name`, an `author`, 16 colours in `color`, a `foreground` and a `background`) or a Windows Terminal scheme. A scheme without a name is called "My colours". Your own can be removed again. A terminal that used a scheme xtermium no longer brings shows xtermium Dark.
 
 ## Font and cursor
 
@@ -53,9 +53,9 @@ A picture or an animated shader can sit behind the whole window: the title bar, 
 - **Visibility:** the slider in the sample's corner, 5 to 95% (25% by default). Reset appearance and terminal settings puts it back and keeps the background.
 - **Whose:** **Every workspace** is the background all your workspaces show; **This workspace** gives the one you're in its own, shown instead while you're in it. Deleting a workspace deletes its own background. Taking a background away has an Undo.
 
-**Sound:** **Move with what this computer plays** (off by default) lets the shaders react to the music or anything else playing: **Speed** (faster on a hit), **Zoom** (nearer on a hit), **Glow** (brighter on a hit) and **Loudness** (faster when it's loud), each with a check box to turn it off and on and bars for Low, Mid or High. A hit is anything sudden, a drum, a knock or a voice, and moves the shader the moment it sounds; earlier builds followed a song's beat, which took some seconds to find and left sounds without one unanswered. **Sensitivity** (0.25× to 4×) says how small a sound still counts: higher and hats and quiet notes move it too, lower and only the hardest hits. xtermium listens only while a shader is on screen, and never while the window is minimised or hidden; nothing it hears is kept or sent anywhere. How strong the effects are syncs with your settings; listening stays each computer's own choice.
+**Sound:** **Move with what this computer plays** (off by default) lets the shaders react to the music or anything else playing: **Speed** (faster on a hit), **Zoom** (nearer on a hit), **Glow** (brighter on a hit) and **Loudness** (faster when it's loud), each with a check box to turn it off and on and bars for Low, Mid or High. A hit is anything sudden, a drum, a knock or a voice, and moves the shader the moment it sounds. **Sensitivity** (0.25× to 4×) says how small a sound still counts: higher and hats and quiet notes move it too, lower and only the hardest hits. xtermium listens only while a shader is on screen, and never while the window is minimised or hidden; nothing it hears is kept or sent anywhere. How strong the effects are syncs with your settings; listening stays each computer's own choice.
 
-A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. Before, the terminals, the sidebar and the tab bar each had a background. The sidebar's and the tab bar's are gone, and the terminals' became the window's. The thirteen shaders of earlier builds (Universe to Liquid metal) were replaced by these six; one picked alone goes on showing from the copy kept with the background, as a shader of your own.
+A background stays on this computer unless you tick "Backgrounds" in Settings › Account and sync; then the background of every workspace syncs. A workspace's own never does. A shader xtermium no longer brings, picked alone, goes on showing from the copy kept with the background, as a shader of your own.
 
 ## Highlight rules
 

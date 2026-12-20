@@ -36,11 +36,9 @@ Codex sessions run with `--no-daemon`: without Codex's shared background server,
 { "mcpServers": { "xtermium": { "type": "http", "url": "http://127.0.0.1:8721/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
-Ask an agent to check a server, and it can open the session, run commands and read what they print.
-
 **Fewer tokens per agent.** Under **MCP servers**, each session lists the MCP servers its tool would start in its folder, xtermium's among them, and leaves the ones you untick off in that session only: Claude Code through `deniedMcpServers` in a one-run settings file (plugins' and claude.ai connectors' servers too), Codex through `-c mcp_servers.<name>.enabled=false`. A server turned off isn't started, so its tools' descriptions never reach the model. **Skills** works the same way for the skills the tool would load there: Claude Code through `skillOverrides`, Codex through `skills.config`, omp through `--skills`, which names the ones that stay on (its folders are read again when the tab opens). A server or skill the list doesn't know of can be turned off by name under "another by name". **New ones start off:** a server or skill the tool learned of since you last saved the session stays off in it. A note says which as the tab opens, with **Choose** to open the session's settings, where they're marked *new*; tick what you want and save. A new session starts with everything there is then ticked. Two limits: a session synced to another computer treats what only that computer has as new, and a claude.ai connector is seen only after its `/mcp` panel has turned it on or off once. Turning off what a session doesn't need cuts what its agent spends on every turn. omp has no per-run switch for a single MCP server without editing its files, so its sessions list skills only.
 
-Sessions saved with OpenCode, GitHub Copilot or Cursor's CLI, which were built in before, open as before: they became custom commands with the same flags.
+OpenCode, GitHub Copilot and Cursor's CLI run as custom commands.
 
 **A system prompt for the workspace.** Settings › General › **AI agents in this workspace** holds a prompt that every AI agent session of that workspace gets as it opens, added to the tool's own prompt, never in its place: Claude Code and omp as an appended system prompt (a file xtermium writes in its data folder for that run), Codex as `developer_instructions`. Each workspace has its own; a custom command doesn't get it; the tools' settings don't change.
 
