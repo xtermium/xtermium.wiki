@@ -142,7 +142,15 @@ SFTP, tunnels, jump hosts and gateways log in the same way.
   - A tab's menu also has **Save the screen and scrollback…**, which writes what the terminal holds now to a text file you choose.
   - A tab's menu has **Start logging** and **Stop logging**. Starting makes a new file from the current line on. A tab that is being logged shows a red sheet after its name.
   - Logs are plain text unless you tick **Encrypt logs**: then the file ends in `.xtm` and only xtermium on this computer opens it. **Decrypt a log or screenshot…** on the same page saves a readable copy where you choose.
-  - Passwords stay out: a hidden password is never shown, so never saved, and what follows a `password:`, `passphrase:` or `passcode:` prompt on its line is replaced with `[left out]`. A password typed as part of a command (`mysql -psecret`) is saved like any other text.
+  - Secrets stay out, each replaced with `[left out]`. A hidden password is never shown, so never saved. The rest goes by its shape:
+    - what follows a `password:`, `passphrase:` or `passcode:` prompt on its line
+    - the rows of a private key's block (`-----BEGIN … PRIVATE KEY-----`)
+    - access tokens of AWS, GitHub, GitLab, Slack, Stripe, Google, OpenAI, Anthropic and npm
+    - signed web tokens (JWT), the value of an `Authorization` header, and the password in `scheme://user:password@host`
+    - password hashes as `/etc/shadow` and htpasswd keep them
+    - the value in `NAME=value` when the name holds `password`, `passwd`, `secret`, `token`, `api_key` or `access_key`
+  - **Also leave out of logs** in Settings › Terminal takes your own patterns, one regular expression per line (the Rust `regex` syntax, as in highlight rules). Where a pattern has a group in brackets only the group is left out, so `(?i)mot de passe[^:]*:\s*(\S.*)` covers a French prompt. Applies to tabs you open from now on.
+  - A secret with no shape isn't found: a password typed as part of a command (`mysql -psecret`) or printed in the middle of a file is saved like any other text, unless one of your patterns matches it. Plain hex strings (commit ids, checksums) are kept.
   - A path that starts with `~` is in your home folder.
   - Colours are left out and full-screen programs (editors, `top`) aren't saved.
 - **Screenshots:** a tab's menu has **Take a screenshot**, for terminals, remote desktops, BMC consoles and websites (websites on Windows only). The PNG goes to the `screenshots` folder of the data folder, named after the time and the tab; Settings › Terminal shows the folder and has **Encrypt screenshots** (off by default). There is no screen recording.
