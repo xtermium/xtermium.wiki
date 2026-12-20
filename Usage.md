@@ -128,6 +128,8 @@ SFTP, tunnels, jump hosts and gateways log in the same way.
 - **Highlight rules** colour words like `ERROR` and `WARN` and IP addresses in output; see [[Customization]].
 - **Logging:** Settings › Terminal › Logging saves what each terminal tab shows to a text file in the `logs` folder of the data folder, one file per tab, named after the time and the session.
   - A saved session can say otherwise: its editor's **Logging** is Default, On or Off.
+  - **Log file** on the same page names the file yourself, with `{date}`, `{time}`, `{session}`, `{host}` and `{folder}` filled in: `{folder}/{host}/{date} {session}.log` gives one file per session a day, in folders like your sessions'. A path that doesn't start at a drive or the root is in the logs folder. With a name of your own, **Add to a log file that is already there** (on by default) keeps what the file holds; off, the file is started again each time. A saved session can name its own log file in its editor.
+  - A tab's menu also has **Save the screen and scrollback…**, which writes what the terminal holds now to a text file you choose.
   - A tab's menu has **Start logging** and **Stop logging**. Starting makes a new file from the current line on. A tab that is being logged shows a red dot after its name.
   - Logs are plain text unless you tick **Encrypt logs**: then the file ends in `.xtm` and only xtermium on this computer opens it. **Decrypt a log or screenshot…** on the same page saves a readable copy where you choose.
   - Passwords stay out: a hidden password is never shown, so never saved, and what follows a `password:`, `passphrase:` or `passcode:` prompt on its line is replaced with `[left out]`. A password typed as part of a command (`mysql -psecret`) is saved like any other text.
