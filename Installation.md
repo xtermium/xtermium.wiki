@@ -84,7 +84,7 @@ The repository and every package in it are signed with the key `xtermium.asc`, f
 yay -S xtermium-bin
 ```
 
-[xtermium-bin](https://aur.archlinux.org/packages/xtermium-bin) repackages the release's `.deb`; any AUR helper works, or `git clone https://aur.archlinux.org/xtermium-bin.git`, then `makepkg -si` in it. It follows each release within the hour. Your data stays in `~/.xtermium` through updates and removal.
+[xtermium-bin](https://aur.archlinux.org/packages/xtermium-bin) repackages the release's `.deb`. Any AUR helper works, or run `git clone https://aur.archlinux.org/xtermium-bin.git`, then `makepkg -si` in it. It follows each release within the hour. Your data stays in `~/.xtermium` through updates and removal.
 
 ## macOS
 
@@ -128,7 +128,7 @@ Then see [[Usage]].
 
 ## Updates
 
-Settings › About shows the version, the build number and the kind of build, and checks GitHub for a newer release with **Check for updates** (and quietly at start, unless you turn off "Tell me when a new version is out"). Under it are links to the **Changelog** (the nightly's notes on a nightly build, every release's otherwise), the **Documentation**, **Report a problem**, the **Status** page and the **Website**, then Privacy, Terms and the third-party notices. What it offers when a new version is out depends on how xtermium got there:
+Settings › About shows the version, the build number and the kind of build. **Check for updates** checks GitHub for a newer release, and it also checks quietly at start, unless you turn off "Tell me when a new version is out". Under it are links to the **Changelog** (the nightly's notes on a nightly build, every release's otherwise), the **Documentation**, **Report a problem**, the **Status** page and the **Website**, then Privacy, Terms and the third-party notices. What it offers when a new version is out depends on how xtermium got there:
 
 - **Installed by xtermium's own installer** (the Windows setup or MSI), the macOS app, or the AppImage: **Update now** downloads the new version, with its progress, then **Restart to update** installs it and starts it again. Only a download signed by xtermium runs, and only one announced as that very version, so nothing older is put over a newer one. Restarting ends the open sessions; what you saved stays.
 - **Kept by a package manager** (Scoop, Chocolatey, Homebrew, the AUR, or our apt, dnf or zypper repository): it shows that manager's command to run instead, such as `scoop update xtermium` or `sudo dnf upgrade xtermium`, with a Copy button, so the manager stays in step.
@@ -140,7 +140,7 @@ Each release on [GitHub](https://github.com/xtermium/xtermium/releases) lists wh
 
 ## Nightly builds
 
-Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`, the RPM `xtermium-nightly-1.x86_64.rpm`), and through Scoop on Windows, Homebrew on macOS, our repository on Debian, Ubuntu, Fedora and openSUSE, and the AUR on Arch Linux:
+Main as it stands, built every night it has changed: what the next release will carry, before it has been used for long. The files are on the [nightly pre-release](https://github.com/xtermium/xtermium/releases/tag/nightly) (the same kinds as a release's, named `xtermium_nightly_…`, the RPM `xtermium-nightly-1.x86_64.rpm`). You can also get them through Scoop on Windows, Homebrew on macOS, our repository on Debian, Ubuntu, Fedora and openSUSE, and the AUR on Arch Linux:
 
 ```powershell
 scoop bucket add xtermium https://github.com/xtermium/scoop
@@ -164,7 +164,7 @@ sudo apt install xtermium-nightly # or: sudo dnf install xtermium-nightly, sudo 
 yay -S xtermium-nightly-bin       # asks to remove xtermium-bin, if it is installed: your data stays
 ```
 
-Each package follows a new nightly build within the hour; until it has, an install can stop on a checksum that no longer matches: try again a little later.
+Each package follows a new nightly build within the hour. Until it has, an install can stop on a checksum that no longer matches: try again a little later.
 
 A nightly build installs over the release and opens the same data, so keep a backup you trust (Settings › Import and export › Back up everything…). Settings › About says "nightly" with the commit it was built from, and its update check looks for a later nightly. To go back, install the latest release again.
 

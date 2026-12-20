@@ -58,7 +58,7 @@ Know what it doesn't do:
 
 ## Server keys
 
-SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key is asked about: the dialog says it differs from the one you trusted before, which may be an attack (a man-in-the-middle) or a reinstalled server, shows both fingerprints (**Trusted before** and **Presented now**) and asks "Trust the new key and forget the old one?". <kbd>Enter</kbd> or **Trust** replaces the old key; <kbd>Esc</kbd> or **Reject** refuses the connection and the old key stays. Compare the fingerprints before you trust. Settings › Security lists the trusted keys and removes them.
+SSH host keys, RDP server keys and BMC consoles' certificates are confirmed the first time you connect (trust on first use). A changed key is asked about. The dialog says it differs from the one you trusted before, which may be an attack (a man-in-the-middle) or a reinstalled server. It shows both fingerprints (**Trusted before** and **Presented now**) and asks "Trust the new key and forget the old one?". <kbd>Enter</kbd> or **Trust** replaces the old key; <kbd>Esc</kbd> or **Reject** refuses the connection and the old key stays. Compare the fingerprints before you trust. Settings › Security lists the trusted keys and removes them.
 
 ### SSH servers' certificates
 

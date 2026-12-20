@@ -92,7 +92,7 @@ Without it, each package manager's repository picks up a new build at its own ho
 
 ## macOS signing
 
-The macOS app is signed with a Developer ID certificate and notarized by Apple when the repository has six secrets; without them (a fork, a new clone of the project) it is ad-hoc signed and every workflow still passes. `scripts/apple-env.sh` hands the secrets to the build in `release.yml`, `nightly.yml` and `build.yml`; Tauri then signs both programs, sends the app to Apple and staples the ticket on, and the workflow checks the result with `spctl` and `stapler`.
+The macOS app is signed with a Developer ID certificate and notarized by Apple when the repository has six secrets. Without them (a fork, a new clone of the project) it is ad-hoc signed, and every workflow still passes. `scripts/apple-env.sh` hands the secrets to the build in `release.yml`, `nightly.yml` and `build.yml`; Tauri then signs both programs, sends the app to Apple and staples the ticket on, and the workflow checks the result with `spctl` and `stapler`.
 
 | Secret | What it is |
 |---|---|

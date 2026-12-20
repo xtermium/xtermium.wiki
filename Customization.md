@@ -25,7 +25,7 @@ Settings › Appearance opens with a small picture of the window over your backg
 
 ## Terminal colours
 
-Settings › Terminal › Colours, under a sample terminal that shows the colours, the font, its size, the line height, the pane padding, the cursor and your highlight rules as you change them. Three families come built in, each with a dark and a light scheme: **xtermium** (Dark, Light), **Solarized** (Dark, Light) and **Catppuccin** (Mocha, Latte). **Dark**, **Light** or **Follows theme** says which of a family's two is used; out of the box it is xtermium, Dark.
+Settings › Terminal › Colours sits under a sample terminal that shows the colours, the font, its size, the line height, the pane padding, the cursor and your highlight rules as you change them. Three families come built in, each with a dark and a light scheme: **xtermium** (Dark, Light), **Solarized** (Dark, Light) and **Catppuccin** (Mocha, Latte). **Dark**, **Light** or **Follows theme** says which of a family's two is used; out of the box it is xtermium, Dark.
 
 To add your own, click **+** and paste its JSON, or a link to it: terminal.sexy's "JSON Scheme" export (a `name`, an `author`, 16 colours in `color`, a `foreground` and a `background`) or a Windows Terminal scheme. A scheme without a name is called "My colours". Your own can be removed again. A terminal that used a scheme xtermium no longer brings shows xtermium Dark.
 
@@ -102,7 +102,7 @@ Settings › Shortcuts lists every action, with a search field (an action's name
 | Zoom the tab's text | <kbd>Ctrl</kbd>+wheel | <kbd>⌘</kbd>+wheel |
 | Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>⇧⌘K</kbd> |
 
-Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, Switch between light and dark, Getting started, and Zoom every terminal's text with the mouse wheel. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's; Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
+Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, Switch between light and dark, Getting started, and Zoom every terminal's text with the mouse wheel. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's. Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
 
 ## Language
 
