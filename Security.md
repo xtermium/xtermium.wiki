@@ -5,7 +5,7 @@ What xtermium keeps, where, and how it keeps it safe. The short version is in [[
 Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows): settings and sessions, terminal logs, website profiles, the windows' browser data, and what a run needs only while it runs (`temp`, cleared at the next start). Only the data key stays outside, in the OS keychain; macOS keeps the windows' browser data in its own place.
 
 - **Portable:** set `XTERMIUM_HOME` to use another folder, for example next to the portable build on a USB stick.
-- **From an older version:** the first start moves the data from where older ones kept it (`%APPDATA%\xtermium\config`, `~/.config/xtermium` or `~/Library/Application Support/xtermium`).
+- **From an old version:** builds after 0.11 no longer move data over from the old places (`%APPDATA%\xtermium\config`, `~/.config/xtermium` or `~/Library/Application Support/xtermium`), nor read plain-text files, passwords kept in the OS keychain, logins and snippets kept per workspace, or OpenCode, Copilot and Cursor sessions. Run 0.11 once first: it converts all of them.
 
 | File | What's in it |
 |---|---|

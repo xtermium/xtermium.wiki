@@ -48,7 +48,7 @@ The Rust backend owns all state and connections; the interface calls it through 
 | `src/broadcast.rs` | broadcast to every ticked tab |
 | `src/flow.rs` | running tunnels and their traffic samples |
 | `src/settings.rs` | settings and colour schemes |
-| `src/config.rs` | sessions, folders and tunnels; trusted server keys; the data key, encrypted reads and writes, migration |
+| `src/config.rs` | sessions, folders and tunnels; trusted server keys; the data key, encrypted reads and writes |
 | `src/vault.rs` | encryption: sealed files, recovery key, passphrase-protected exports |
 | `src/lock.rs` | the lock |
 | `src/snapshot.rs` | restore points |
