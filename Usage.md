@@ -126,7 +126,13 @@ SFTP, tunnels, jump hosts and gateways log in the same way.
 - The **status bar** under each pane shows where your keys go, the connection, how long it's been up, for SSH the negotiated cipher and a live round trip, and the terminal's size. Settings › General hides it.
 - **Scroll bar:** Settings › Terminal adds one, to see and drag where you are in the scrollback. Scrolled back, new output leaves what you're reading where it is, unless you turn on "Scroll to the bottom on output".
 - **Highlight rules** colour words like `ERROR` and `WARN` and IP addresses in output; see [[Customization]].
-- **Logging:** Settings › Terminal › Logging saves what each terminal tab shows to a text file.
+- **Logging:** Settings › Terminal › Logging saves what each terminal tab shows to a text file in the `logs` folder of the data folder, one file per tab, named after the time and the session.
+  - A saved session can say otherwise: its editor's **Logging** is Default, On or Off.
+  - A tab's menu has **Start logging** and **Stop logging**. Starting makes a new file from the current line on. A tab that is being logged shows a red dot after its name.
+  - Logs are plain text unless you tick **Encrypt logs**: then the file ends in `.xtm` and only xtermium on this computer opens it. **Decrypt a log or screenshot…** on the same page saves a readable copy where you choose.
+  - Passwords stay out: a hidden password is never shown, so never saved, and what follows a `password:`, `passphrase:` or `passcode:` prompt on its line is replaced with `[left out]`. A password typed as part of a command (`mysql -psecret`) is saved like any other text.
+  - Colours are left out and full-screen programs (editors, `top`) aren't saved.
+- **Screenshots:** a tab's menu has **Take a screenshot**, for terminals, remote desktops, BMC consoles and websites (websites on Windows only). The PNG goes to the `screenshots` folder of the data folder, named after the time and the tab; Settings › Terminal shows the folder and has **Encrypt screenshots** (off by default). There is no screen recording.
 
 ### Open in VS Code
 
