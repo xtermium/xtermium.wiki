@@ -79,7 +79,7 @@ The tests include an end-to-end SSH run against an in-process server: host-key p
 
 ## Workflows
 
-Nothing builds on a pull request or a commit. `nightly.yml` builds `main` each night it has changed, `release.yml` publishes a version when a merge raises it, and `build.yml` builds by hand. `lint.yml` is the one check that runs on a push, and only when the push changes a file under `.github/workflows`: it runs [actionlint](https://github.com/rhysd/actionlint) on the workflow files, because a workflow GitHub can't read starts nothing.
+Nothing builds on a pull request or a commit. `nightly.yml` builds `main` each night it has changed, `release.yml` publishes a version when a merge raises it, and `build.yml` builds by hand. Two small jobs run on a push, and neither builds anything. `lint.yml` runs only when the push changes a file under `.github/workflows`: it runs [actionlint](https://github.com/rhysd/actionlint) on the workflow files, because a workflow GitHub can't read starts nothing. `context7.yml` runs after a push to `main` and after a wiki edit: it asks [Context7](https://context7.com/xtermium/xtermium) to read the repository and the wiki again, so the docs chat on xtermium.com and AI assistants answer from today's docs. It needs the `CONTEXT7_API_KEY` secret and does nothing without it (a fork).
 
 To run the whole pipeline by hand, with `gh` signed in to an account that may start workflows in the xtermium repositories:
 
