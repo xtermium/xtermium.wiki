@@ -122,6 +122,7 @@ SFTP, tunnels, jump hosts and gateways log in the same way.
 | Right-click, <kbd>Shift</kbd>+<kbd>Insert</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>⌘V</kbd>) | Paste |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd>) | Copy the selection |
 | <kbd>Shift</kbd>+<kbd>PgUp</kbd> / <kbd>Shift</kbd>+<kbd>PgDn</kbd>, mouse wheel | Scroll back |
+| <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> | Delete the word before the cursor: sends <kbd>Ctrl</kbd>+<kbd>W</kbd> to shells on Linux and macOS, SSH, telnet and serial, and stays <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> for a local shell on Windows. In nano that <kbd>Ctrl</kbd>+<kbd>W</kbd> opens Search: use <kbd>Alt</kbd>+<kbd>Backspace</kbd> there |
 | <kbd>Shift</kbd> + drag | Select, even when the program uses the mouse |
 | <kbd>Ctrl</kbd> + click a link (<kbd>⌘</kbd>-click) | Open it in your browser: web addresses in the text, and links programs print with OSC 8 |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> (<kbd>⌘F</kbd>), or the search button first among the tab bar's tools | Find in the scrollback: <kbd>Enter</kbd> for older matches, <kbd>Shift</kbd>+<kbd>Enter</kbd> for newer, <kbd>Esc</kbd> closes. The button is greyed out when the focused tab isn't a terminal |
