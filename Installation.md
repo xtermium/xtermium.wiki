@@ -122,7 +122,7 @@ sha256sum xtermium_<version>_amd64.deb
 
 - **Your data** lives in one folder: `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows). Set `XTERMIUM_HOME` to use another, for example next to the portable build on a USB stick. Everything in it is encrypted with a key kept in your OS keychain, so there is nothing to type day to day. [[Security]] lists what's in it.
 - **Set a recovery passphrase** in Settings › Security. On a new computer, after a reinstall, or if the keychain entry is lost, xtermium asks for it and opens everything. Without it, a lost keychain entry means your data can't be read.
-- **Bring your sessions** from another tool in Settings › Import and export › Import sessions…: MobaXterm (`.mxtsessions` or `.ini`), an OpenSSH config, or a `.xtermium` export. From MobaXterm, folders, each session's font, colours and TERM, jump hosts and tunnels come along; stored passwords don't.
+- **Bring your sessions** from another tool in Settings › Import and export › Import sessions…: MobaXterm (`.mxtsessions` or `.ini`), mRemoteNG (`confCons.xml` or an XML export), an OpenSSH config, or a `.xtermium` export. From MobaXterm, folders, each session's font, colours and TERM, jump hosts and tunnels come along; stored passwords don't.
 
 Then see [[Usage]].
 

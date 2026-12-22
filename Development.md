@@ -52,7 +52,7 @@ The Rust backend owns all state and connections; the interface calls it through 
 | `src/vault.rs` | encryption: sealed files, recovery key, passphrase-protected exports |
 | `src/lock.rs` | the lock |
 | `src/snapshot.rs` | restore points |
-| `src/formats/` | importing and exporting MobaXterm and OpenSSH config files |
+| `src/formats/` | importing and exporting MobaXterm, mRemoteNG and OpenSSH config files |
 | `src/automation.rs`, `src/cli.rs` | the MCP server and the `xtermium` command line |
 | `src/agent_mcp.rs` | an AI agent session's MCP servers and skills |
 | `src/sync.rs`, `src/coop.rs` | sync and Terminal Co-op (the API is in [docs/sync.md](https://github.com/xtermium/xtermium/blob/main/docs/sync.md)) |
