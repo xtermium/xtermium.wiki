@@ -1,6 +1,6 @@
 The window has five parts: the **title bar**, the **activity bar** down its edge, the **sidebar** with your sessions, the **tabs**, and the **panes** that show them. The command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, <kbd>⇧⌘P</kbd> on macOS) reaches everything and finds sessions, tabs, tunnels, snippets and layouts by name. Rest the pointer on any button for two and a half seconds to see what it does and its shortcut. Menus show their items' shortcuts too. Keys here are Windows' and Linux's; [[Customization]] lists each one's macOS key.
 
-- **The title bar:** xtermium draws its own, so Windows, Linux and macOS look alike. At its start, the mark (on macOS, its three buttons), then SSH tunnels and Saved layouts. In its middle, the lock (once a way to unlock is set), then a field naming the tab you're typing into: click it for the command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> finds a session). The arrow at the field's end opens the workspace picker. At its end, the five layout buttons. A right-click on the bar's free space, or on the mark, opens the window's menu (on Windows the system's own: Restore, Move, Size, Minimize, Maximize, Close; on Linux Minimize, Maximize and Close).
+- **The title bar:** xtermium draws its own, so Windows, Linux and macOS look alike. At its start, the mark (on macOS, its three buttons), then SSH tunnels and Saved layouts. In its middle, the lock (once a way to unlock is set), then a field naming the tab you're typing into: click it for the command palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> finds a session). The arrow at the field's end opens the workspace picker. With two or more [profiles](#profiles), a button after Saved layouts names this window's and lists the others. At its end, the five layout buttons. A right-click on the bar's free space, or on the mark, opens the window's menu (on Windows the system's own: Restore, Move, Size, Minimize, Maximize, Close; on Linux Minimize, Maximize and Close).
 - **The activity bar:** the window's tools, down its edge under the mark. From the top: New session, Sessions (shows or hides the sidebar, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), and a local shell. At its foot: your account, Terminal Co-op (with Pro) and Settings. Whatever is showing (the sessions, Settings) has an amber mark beside its icon. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> hides the activity bar and the sidebar together.
 - **An empty sidebar:** with nothing saved yet, it offers **New session** and **Import sessions**.
 - **A new session saved while the sidebar is hidden:** Sessions shows a count of the new ones, and a message says where the session went, with a **Show** button (no message when its tab is opening anyway). When the sidebar shows, the new rows pulse, their folders open and the first scrolls into view. Switching workspace clears the count.
@@ -319,6 +319,20 @@ PROMPT_COMMAND='printf "\e]7;file://%s%s\e\\" "$HOSTNAME" "$PWD"'
 - Tunnels can start when xtermium opens, and can go through their login's SSH gateway.
 - Stopping a tunnel also ends the connections open through it.
 - New tunnels listen on `127.0.0.1`; imported ones keep the address from the file, which is often `0.0.0.0`, reachable from your network: check them.
+
+## Profiles
+
+A profile is a separate xtermium on the same computer, for keeping work, personal and clients apart. Each has its own sessions, workspaces, settings, account, lock, encryption key, recovery passphrase and data folder. Several can be open at once, each in its own window, and switching ends no connection. What you have now is the profile **Default**. Profiles need a build after 0.11.
+
+- **Making one:** Settings › Profiles › New profile takes a name, a colour, a folder (inside xtermium's data folder unless you choose an empty one elsewhere, on another drive say) and a recovery passphrase, which you can also set later. A folder that already holds xtermium's data can be chosen too, and is opened as it is.
+- **Switching:** once there are two, the title bar's profile button lists them, and so does the command palette (**Switch to profile**). It brings that profile's window forward, or opens it.
+- **At start:** Settings › Profiles › **When xtermium starts, open** picks a profile, or the one used last.
+- **From a terminal or a shortcut:** `xtermium --profile Work` opens Work, and `xtermium --profile Work tabs` runs a [command](AI-agents#the-command-line) on it. In a terminal opened inside Work, `xtermium` talks to Work without it. A name that no profile has is an error.
+- **Deleting one:** close it, then click its trash button and type its name. Its data on this computer and its key are gone for good; what it synced stays in its account. A profile in a folder you chose only leaves the list, unless you tick deleting what xtermium keeps there too. Default can't be deleted.
+- **A folder that isn't there** (a drive unplugged, a folder moved): the profile says so, and **Find it…** points it to the new place if you had chosen the folder. xtermium never makes an empty one instead.
+- **The same for all:** Start at sign-in and "Open in xtermium" in File Explorer are set in Default. Your `~/.ssh` keys belong to your computer account, so every profile sees them.
+- **Updates:** close the other profiles before **Restart to update**; xtermium names the ones still open.
+- **Older versions** know nothing of profiles: they open Default and leave the others alone. The list of profiles isn't synced; each profile syncs its own data with its own account.
 
 ## Security and backups
 

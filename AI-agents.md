@@ -57,7 +57,7 @@ Settings › MCP › **Let AI assistants and scripts control xtermium** starts a
 > **Anything that has the token can open your sessions, type into your terminals and start tunnels, as you, where the rules below let it.** Keep it like a password. Web pages are always refused.
 
 - **Listen on:** This computer only (`http://127.0.0.1:8721/mcp`), or The network (`0.0.0.0`) for assistants on other machines. On the network it speaks HTTPS with a self-signed certificate, whose SHA-256 fingerprint the page shows.
-- **Port:** 8721 unless you change it.
+- **Port:** 8721 unless you change it. Each [profile](Usage#profiles) has a server of its own, with its own token; a new one starts on a free port from 8722 up. Its commands name it after the profile (`xtermium-work`, and `XTERMIUM_TOKEN_WORK` for Codex), so one assistant can have several.
 - **Token:** Show, Copy, or New token (the old one stops working).
 
 The page has a ready command for each assistant, with Copy and Run buttons: Claude Code, Gemini CLI, Copilot CLI, opencode, Codex, VS Code and omp. For Claude Code it reads:
@@ -162,7 +162,7 @@ An assistant pays for every word a tool sends back, so the tools send little and
 
 ## The command line
 
-The `xtermium` program is also a client for the running app, for scripts: the same tools, with JSON output. Turn on Settings › MCP first. Anything that acts asks you first unless you set **Allow** ([What assistants may do](#what-assistants-may-do)), so set it for scripts that run unattended. `xtermium help` lists every command.
+The `xtermium` program is also a client for the running app, for scripts: the same tools, with JSON output. Turn on Settings › MCP first. Anything that acts asks you first unless you set **Allow** ([What assistants may do](#what-assistants-may-do)), so set it for scripts that run unattended. `xtermium help` lists every command. With several [profiles](Usage#profiles), `xtermium --profile <name>` before the command picks one; in a terminal inside a profile it is that one already.
 
 A script opens a shell, runs a command, waits for its output, and closes the tab:
 

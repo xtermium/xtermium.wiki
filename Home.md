@@ -3,7 +3,7 @@ xtermium is a terminal and session manager for humans and agents, on Windows, Li
 | Guide | What it covers |
 |---|---|
 | [[Installation]] | Installing on Windows, Linux or macOS, the first start, updates, nightly builds, building from source |
-| [[Usage]] | The title bar, getting started, sessions, connections, tabs and panes, the terminal, remote desktops, websites, files, tunnels, security and backups, sync, Terminal Co-op |
+| [[Usage]] | The title bar, getting started, sessions, connections, tabs and panes, the terminal, remote desktops, websites, files, tunnels, profiles, security and backups, sync, Terminal Co-op |
 | [[Security]] | What's stored where, the encryption, the recovery passphrase, the lock, server keys, passwords, SSH keys, restore points and backups |
 | [[AI agents]] | AI agent sessions, the MCP server for assistants, and the `xtermium` command line |
 | [[Customization]] | Theme, colours, fonts, backgrounds, shortcuts, language and `custom.css` |

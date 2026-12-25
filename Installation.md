@@ -23,7 +23,7 @@ scoop bucket add xtermium https://github.com/xtermium/scoop
 scoop install xtermium/xtermium
 ```
 
-Scoop keeps your data in its `persist` folder, so updates and reinstalls keep it. `scoop uninstall --purge xtermium` deletes it.
+Scoop keeps your data in its `persist` folder, so updates and reinstalls keep it. `scoop uninstall --purge xtermium` deletes it, with every [profile](Usage#profiles) in it.
 
 **With Chocolatey**, in a terminal run as administrator:
 
@@ -102,7 +102,7 @@ brew trust xtermium/tap
 brew install --cask xtermium
 ```
 
-`brew trust` is Homebrew's own step for a tap that isn't one of its own: it refuses to load a cask from one until you say you trust it. The cask puts the universal app into Applications and the `xtermium` command line on your PATH, and follows each release within the hour (`brew upgrade`). Your data stays in `~/.xtermium` through upgrades and `brew uninstall`; `brew uninstall --zap` deletes it.
+`brew trust` is Homebrew's own step for a tap that isn't one of its own: it refuses to load a cask from one until you say you trust it. The cask puts the universal app into Applications and the `xtermium` command line on your PATH, and follows each release within the hour (`brew upgrade`). Your data stays in `~/.xtermium` through upgrades and `brew uninstall`; `brew uninstall --zap` deletes it, with every [profile](Usage#profiles) in it.
 
 The macOS app is signed with an Apple Developer ID and notarized by Apple, nightly builds included, so it opens like any other Mac app: at most, macOS asks once whether to open an app downloaded from the internet. Found a problem on a Mac? [Open an issue](https://github.com/xtermium/xtermium/issues).
 
@@ -120,7 +120,7 @@ sha256sum xtermium_<version>_amd64.deb
 
 ## The first start
 
-- **Your data** lives in one folder: `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows). Set `XTERMIUM_HOME` to use another, for example next to the portable build on a USB stick. Everything in it is encrypted with a key kept in your OS keychain, so there is nothing to type day to day. [[Security]] lists what's in it, and how to move it.
+- **Your data** lives in one folder: `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows). Set `XTERMIUM_HOME` to use another, for example next to the portable build on a USB stick. Everything in it is encrypted with a key kept in your OS keychain, so there is nothing to type day to day. [[Security]] lists what's in it, and how to move it. For several, open side by side, make [profiles](Usage#profiles).
 - **Set a recovery passphrase** in Settings › Security. On a new computer, after a reinstall, or if the keychain entry is lost, xtermium asks for it and opens everything. Without it, a lost keychain entry means your data can't be read.
 - **Bring your sessions** from another tool in Settings › Import and export › Import sessions…: MobaXterm (`.mxtsessions` or `.ini`), mRemoteNG (`confCons.xml` or an XML export), an OpenSSH config, or a `.xtermium` export. From MobaXterm, folders, each session's font, colours and TERM, jump hosts and tunnels come along; stored passwords don't.
 
@@ -170,7 +170,7 @@ A nightly build installs over the release and opens the same data, so keep a bac
 
 ## Removing it
 
-Uninstall it like any other app (Windows' Installed apps, `apt remove xtermium`, `dnf remove xtermium`, or delete the AppImage). Your data folder stays; delete `~/.xtermium` too to remove everything.
+Uninstall it like any other app (Windows' Installed apps, `apt remove xtermium`, `dnf remove xtermium`, or delete the AppImage). Your data folder stays; delete `~/.xtermium` too to remove everything, with the profiles in it. A profile in a folder you chose elsewhere has to be deleted there.
 
 ## Building from source
 
