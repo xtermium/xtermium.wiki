@@ -328,10 +328,10 @@ A profile is a separate xtermium on the same computer, for keeping work, persona
 - **Switching:** once there are two, the title bar's profile button lists them, and so does the command palette (**Switch to profile**). It brings that profile's window forward, or opens it.
 - **At start:** Settings › Profiles › **When xtermium starts, open** picks a profile, or the one used last.
 - **From a terminal or a shortcut:** `xtermium --profile Work` opens Work, and `xtermium --profile Work tabs` runs a [command](AI-agents#the-command-line) on it. In a terminal opened inside Work, `xtermium` talks to Work without it. A name that no profile has is an error.
-- **Deleting one:** close it, then click its trash button and type its name. Its data on this computer and its key are gone for good; what it synced stays in its account. A profile in a folder you chose only leaves the list, unless you tick deleting what xtermium keeps there too. Default can't be deleted.
+- **Deleting one:** exit it first (its tray menu › Exit, since closing the window can leave it in the tray), then click its trash button and type its name. Its data on this computer and its key are gone for good; what it synced stays in its account. A profile in a folder you chose only leaves the list, unless you tick deleting what xtermium keeps there too. Default can't be deleted.
 - **A folder that isn't there** (a drive unplugged, a folder moved): the profile says so, and **Find it…** points it to the new place if you had chosen the folder. xtermium never makes an empty one instead.
 - **The same for all:** Start at sign-in and "Open in xtermium" in File Explorer are set in Default. Your `~/.ssh` keys belong to your computer account, so every profile sees them.
-- **Updates:** close the other profiles before **Restart to update**; xtermium names the ones still open.
+- **Updates:** exit the other profiles before **Restart to update**, from their tray menus too: closing the window can leave one running there. xtermium names the ones that still are.
 - **Older versions** know nothing of profiles: they open Default and leave the others alone. The list of profiles isn't synced; each profile syncs its own data with its own account.
 
 ## Security and backups
