@@ -5,6 +5,7 @@ What xtermium keeps, where, and how it keeps it safe. The short version is in [[
 Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xtermium` on Windows): settings and sessions, terminal logs, website profiles, the windows' browser data, and what a run needs only while it runs (`temp`, cleared at the next start). Only the data key stays outside, in the OS keychain; macOS keeps the windows' browser data in its own place.
 
 - **Portable:** set `XTERMIUM_HOME` to use another folder, for example next to the portable build on a USB stick.
+- **Moving or renaming it:** close xtermium, move the folder, and point `XTERMIUM_HOME` at the new place. On the same computer it opens by itself: the key is kept in the OS keychain under the folder's path and under an id the folder carries (`folder.id`). The folder has to have been opened once by a version after 0.11 before the move; otherwise, and on another computer, xtermium asks for the recovery passphrase.
 - **From an old version:** builds after 0.11 no longer move data over from the old places (`%APPDATA%\xtermium\config`, `~/.config/xtermium` or `~/Library/Application Support/xtermium`), nor read plain-text files, passwords kept in the OS keychain, logins and snippets kept per workspace, or OpenCode, Copilot and Cursor sessions. Run 0.11 once first: it converts all of them.
 
 | File | What's in it |
@@ -21,6 +22,7 @@ Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xt
 | `lock.xtm` | the lock: its password and PIN as Argon2id hashes, the passkey's public key, when it locks |
 | `logins.xtm` | the passwords you chose to remember |
 | `recovery.key` | the data key, sealed under your recovery passphrase |
+| `folder.id` | a random id that finds the folder's key in the OS keychain after a move; not a secret |
 | `custom.css` | your own stylesheet, if you made one ([[Customization]]) |
 
 ## Encryption
