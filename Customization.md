@@ -123,7 +123,7 @@ Settings › General:
 - Show the status bar under each pane.
 - **Open a new window when xtermium is started again while it runs** (off: starting it again shows the window that's there).
 - Start xtermium when you sign in; desktop notifications for a new version or a connection that dropped (off by default).
-- Type a command on the start screen and press Enter to run it in a shell, and which shell (**Shell for it**; empty: Local shell's program).
+- Type a command on the start screen and press Enter to run it in a shell, and which shell (**Start screen shell**; empty: Local shell's program).
 - Run above the normal process priority (may need administrator rights; turning it off takes a restart).
 - **AI agents in this workspace:** a system prompt added to every AI agent session of the workspace you're in ([AI agents](AI-agents#ai-agent-sessions)).
 - Open a session with one click; remember which folders are open in the sidebar.
