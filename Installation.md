@@ -86,6 +86,8 @@ yay -S xtermium-bin
 
 [xtermium-bin](https://aur.archlinux.org/packages/xtermium-bin) repackages the release's `.deb`. Any AUR helper works, or run `git clone https://aur.archlinux.org/xtermium-bin.git`, then `makepkg -si` in it. It follows each release within the hour. Your data stays in `~/.xtermium` through updates and removal.
 
+**Moving backgrounds on X11:** with some graphics drivers, shader and GIF backgrounds froze there and moved a frame per click. xtermium now starts WebKit without its GPU buffers on X11, as `WEBKIT_DISABLE_DMABUF_RENDERER=1` does, which can cost some CPU. If yours ran well before, `WEBKIT_DISABLE_DMABUF_RENDERER=0 xtermium` keeps the buffers. Nothing changes on Wayland.
+
 ## macOS
 
 ```sh
