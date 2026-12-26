@@ -217,6 +217,8 @@ $ xtermium run 2 "echo marker-42" --until marker-42
 }
 ```
 
+A command with options of its own goes after `--` (or in quotes): `xtermium run 2 -- ls --all`. An option xtermium does not know is refused, never dropped.
+
 `xtermium read 2 --lines 20` returns the last lines on screen as `text`, with the terminal's size, the cursor and a `row`. `--grep <regex>` keeps only the lines that match, on `read` and `run`; `read --from <row>` returns only what was printed since that row (a `row` from an earlier `run` or `read`). Other commands you'll use:
 
 ```

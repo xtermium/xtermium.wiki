@@ -100,7 +100,9 @@ Settings › SSH keys lists the key pairs in your keys folder, with their public
 
 ## Restore points and backups
 
-Settings › Import and export keeps full copies of everything (sessions, logins, tunnels, snippets, settings, trusted keys) on this computer: one a day, one before each restore, and any you take ("Take a restore point"). The newest 10 stay. Restoring one can also replace the cloud copy.
+Settings › Import and export keeps full copies of everything (sessions, logins, tunnels, snippets, settings, trusted keys) on this computer: one a day, one before each restore, one before the cloud copy replaces this computer's, and any you take ("Take a restore point"). The newest 10 stay. Restoring one can also replace the cloud copy.
+
+If the sessions or the settings can't be read at the start, xtermium says so and keeps the old file beside the new one (`sessions.xtm.unreadable`, `settings.xtm.unreadable`): nothing is saved over it or synced in its place.
 
 **Back up everything…**, on the same page, writes one `.xtermium` file with all of xtermium's configuration (sessions, folders, shared logins with their passwords, tunnels, snippets, settings and trusted server keys), encrypted with a passphrase of at least 8 characters. **Restore everything** replaces everything here with such a backup. A restore keeps this device's account sign-in and automation token.
 
