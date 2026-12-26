@@ -87,6 +87,8 @@ Settings › Shortcuts lists every action, with a search field (an action's name
 | Go to tab 1 … 9 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>9</kbd> | <kbd>⌘1</kbd> … <kbd>⌘9</kbd> |
 | Focus the next pane | <kbd>F6</kbd> | <kbd>F6</kbd> |
 | Focus the pane that way | <kbd>Alt</kbd>+arrows | <kbd>⌥⌘</kbd>+arrows |
+| Split the pane to the right | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Plus</kbd> | <kbd>⇧⌘+</kbd> |
+| Split the pane down | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Minus</kbd> | <kbd>⇧⌘-</kbd> |
 | Swap the pane with the one that way | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⇧⌘</kbd>+arrows |
 | Move the pane's edge | <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows | <kbd>⌃⌘</kbd>+arrows |
 | Show or hide the activity bar and sessions | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | <kbd>⇧⌘B</kbd> |
@@ -104,7 +106,7 @@ Settings › Shortcuts lists every action, with a search field (an action's name
 | Zoom the tab's text | <kbd>Ctrl</kbd>+wheel | <kbd>⌘</kbd>+wheel |
 | Lock xtermium | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>⇧⌘K</kbd> |
 
-Some actions start without keys, ready for yours: the five layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, Switch between light and dark, Getting started, and Zoom every terminal's text with the mouse wheel. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's. Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
+Some actions start without keys, ready for yours: the six layouts, Move tab to a new window, Show or hide the status bar, Shared logins, Import sessions, Export all sessions, Switch between light and dark, Getting started, and Zoom every terminal's text with the mouse wheel. A shortcut that the terminal itself uses, like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘C</kbd> on macOS), stops reaching the terminal once an action takes it. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Minus</kbd> is one of those out of the box: it is also how <kbd>Ctrl</kbd>+<kbd>_</kbd> is typed, undo in bash and Emacs, so give **Split the pane down** other keys if you use that. On macOS xtermium's own shortcuts use <kbd>⌘</kbd>, so <kbd>Ctrl</kbd> and <kbd>⌥</kbd> (Option) stay the terminal's. Linux takes Windows' keys, except Tunnels, since GTK keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> for typing a Unicode character.
 
 ## Language
 
