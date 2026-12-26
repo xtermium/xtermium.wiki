@@ -17,6 +17,7 @@ Everything xtermium keeps lives in one folder, `~/.xtermium` (`%USERPROFILE%\.xt
 | `tabs.xtm` | the tabs to reopen |
 | `sync.xtm` | where sync stands |
 | `agent-log.xtm` | what assistants and scripts did, the newest 2,000 entries; on this computer only, in no export, backup or sync |
+| `handoffs.xtm` | [handoffs](AI-agents#handoffs), the notes AI agents leave for the next one; on this computer only, in no export, backup or sync |
 | `background.xtm`, `background-<workspace id>.xtm` | your backgrounds: the one every workspace shows, and a workspace's own |
 | `automation-cert.xtm` | the MCP server's certificate for the network |
 | `restore-points/` | restore points: full backups with the saved logins, the newest 10 |

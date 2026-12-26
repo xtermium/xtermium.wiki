@@ -48,6 +48,26 @@ OpenCode, GitHub Copilot and Cursor's CLI run as custom commands.
 
 With an AI agent tab focused, the tab bar's panel button (the File Browser's place) or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> opens **Session history** at the right. It lists the past conversations of that tool in the tab's working folder, read from the tool's own session files, latest used first, each with its title, when it started, when it was last used and the transcript's size. Click one, or its ▶, and it goes on in a new tab of the same session (Claude Code `--resume`, Codex `resume`, omp `--resume`). **Rename** keeps the name in xtermium's own data (the tool's file stays as it is; an empty name takes the tool's own back). **Delete** removes the tool's transcript, after a question, and can't be undone. Where each tool keeps them: Claude Code in `~/.claude/projects/<folder>/`, with its own titles; Codex in `~/.codex/sessions/`, named as in its `session_index.jsonl` (its subagents' threads left out); omp in `~/.omp/agent/sessions/`. More than eight conversations get a search field.
 
+### Handoffs
+
+A handoff is a note from one agent to the next, so a job started in Codex goes on in Claude Code without you explaining it again. It needs **Settings › MCP › Let AI assistants and scripts control xtermium** for agents to save notes.
+
+1. **Save:** tell the agent "hand this off to Claude". It saves a note with a title, what is done and what is left, for the project's folder. With the default rule xtermium asks you first and shows the whole note.
+2. **Read:** the panel beside an AI agent tab has a **Handoffs** view next to Session history, with the notes of that tab's folder. **All folders** shows every note, also those whose folder is gone or was written on another system. Click one to read it. Characters that don't show are written out, so nothing in a note can hide.
+3. **Continue in…:** pick one of your agent sessions, or Claude Code, Codex or omp with their defaults. It opens in the note's folder, reads the note, checks it against the project and carries on. Reconnecting or reopening that tab doesn't send the note again.
+
+You can also mark a note as reviewed, edit it and delete it. Agents can't: they only add notes and read them, and they're told whether you have reviewed one. A note is context to check, not orders.
+
+- **Limits:** 200 notes, each with a title of up to 200 characters and a text of up to 32 KB. A full list refuses new notes; nothing is dropped.
+- **Secrets:** a note with what looks like a password or key is refused. Only known shapes are caught, so don't count on it.
+- **Who it's for** only sorts and filters: every assistant with xtermium's token can read every note.
+- **Folders:** a note belongs to exactly its folder, not the ones inside it. The same folder written the WSL way (`/mnt/c/site`) and the Windows way (`C:\site`) counts as two.
+- **Where they are:** encrypted in xtermium's data folder, on this computer and in this profile. They aren't synced, exported or backed up.
+- **omp, and any agent while MCP is off,** can't read xtermium's notes, so the note is passed as a plain text file in the data folder's `temp`. It's deleted when the agent ends, or when xtermium next starts after a crash.
+- Custom commands can't start from a note: there's no known way to give them a first prompt.
+
+From scripts: `xtermium handoffs`, `handoff` and `handoff-save` ([the command line](#the-command-line)).
+
 Agent tabs are invisible to automation: one agent can't read or type into another agent's tab. Right-click an agent tab › Open the folder in VS Code opens its working folder.
 
 ## The MCP server
@@ -214,6 +234,10 @@ xtermium download <tab> <remote> [to]  copy a file from the host (default: this 
 xtermium focus <tab>                   bring a tab to the front
 xtermium reconnect <tab>               connect a tab again; prints its new id
 xtermium snippets                      saved snippets
+xtermium handoffs css --for claude     this folder's handoff notes with that word
+xtermium handoff <id>                  read one
+xtermium handoff-save "Review" --for claude < note.md
+                                       save one for this folder (or --dir, --text)
 xtermium tunnel start|stop <name>      start or stop a tunnel
 xtermium restore-point                 keep a restore point of everything now
 ```
