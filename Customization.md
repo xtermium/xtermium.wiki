@@ -43,6 +43,8 @@ To make one tab's text bigger or smaller, press <kbd>Ctrl</kbd>+<kbd>=</kbd> or 
 
 **Per session:** the session editor sets a font, font size and TERM for one session, and under "Icon, colour and notes" its icon and the colour of its name. "Apply to: all sessions" in Settings › Terminal ignores per-session fonts and colours.
 
+**Icons for sessions and folders:** in the session editor under "Icon, colour and notes", and in a folder's **Edit folder**. There are 42 built in: the session types' own, network and server gear, and some just to tell things apart (rocket, ghost, planet, coffee…). Each is drawn in its session type's colour, so SSH and RDP stay apart whatever icon they have. **Animated** moves it while the pointer is over its row or tab; **Static** keeps it still. Or use a picture of your own: **Image…** takes a file under 512 KB, **Use link** fetches a PNG, GIF or SVG once and keeps it, and both stay under Custom to pick again. Dashboard Icons are no longer offered; one you picked before stays, and so does a built-in icon that has left the list.
+
 ## Backgrounds
 
 A picture or an animated shader can sit behind the whole window: the title bar, the activity bar, the sidebar, the tab bar, the terminals and the status bar, and in a tab's own window too. Set it in Settings › Appearance › Background; the picture of the window at the top of the page shows how it looks behind the panels.

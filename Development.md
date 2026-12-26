@@ -60,7 +60,7 @@ The Rust backend owns all state and connections; the interface calls it through 
 | `ui/App.svelte` | window layout: sidebar, activity bar, tabs and split panes, start screen, prompts (the title bar is `ui/lib/TitleBar.svelte`) |
 | `ui/lib/Terminal.svelte` | canvas renderer and input for terminal tabs |
 | `ui/lib/Rdp.svelte` | remote desktop view and input |
-| `ui/lib/` (others) | sidebar, session editor, file panel, tunnels and flow diagram, settings, about, Boxicons |
+| `ui/lib/` (others) | sidebar, session editor, file panel, tunnels and flow diagram, settings, about, icons (Boxicons for the interface, our own in `assets/icons/session` for sessions and folders) |
 | `rdp/` | `xtermium-rdp`, the RDP helper (IronRDP), with its own `Cargo.lock` because IronRDP and russh pin incompatible pre-release crypto crates |
 
 ## Checks
