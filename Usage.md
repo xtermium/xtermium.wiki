@@ -286,7 +286,7 @@ The menu, and the keys while the list has the keyboard:
 - **Move** renames on the server. Where the server can't (another share, another disk), xtermium copies, checks every file arrived whole, and only then deletes the original. If anything couldn't be copied, the original stays and the half copy goes.
 - **Copy** on an SMB share is done by the server where it can. SFTP copies come through this computer.
 - **Delete** asks first and names what goes; <kbd>Enter</kbd> cancels. Folders go with everything in them.
-- A name that's taken where things arrive asks: **Keep both** (the new one gets a number), **Replace** (files are overwritten, folders are put together) or **Cancel**. Uploads ask too. A copy into the folder it's from gets a number without asking.
+- A name that's taken where things arrive asks: **Keep both** (the new one gets a number), **Replace** (files are overwritten, folders are put together) or **Cancel**. Uploads ask too. A copy into the folder it's from gets a number without asking. Over SFTP, **Replace** first uploads the new file beside the old one (its name ends in `.xtermium-new`), then writes it into the old one. The file keeps its owner, permissions, access lists and links, and a lost connection doesn't cost you the old text. After one, you may find the `.xtermium-new` file there: delete it once you've uploaded again. This needs room for both files on the server. Windows shares (SMB) and Windows servers write over the old file directly.
 - A folder can't be copied or moved into itself.
 - Jobs run one after another, in the order you gave them; each file or folder you picked has its own line under **Transfers**, with its progress. A file that fails doesn't stop the rest: the line says which failed, and why.
 
